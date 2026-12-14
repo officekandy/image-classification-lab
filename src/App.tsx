@@ -5,7 +5,6 @@ import { CollectScreen } from './components/CollectScreen'
 import { TrainScreen } from './components/TrainScreen'
 import { TryScreen } from './components/TryScreen'
 import { LearningNotes } from './components/LearningNotes'
-import iemaLogo from '../IEMA Logo trademarked.jpg'
 import {
   computeEmbeddingFromDataUrl,
   computeMissingEmbeddings,
@@ -669,7 +668,7 @@ export default function App() {
       <header className="top-nav">
         <div className="brand">
           <span className="brand-title">Image classification lab</span>
-          <img src={iemaLogo} alt="IEMA logo" className="company-logo" />
+          <span className="company-wordmark">IEMA</span>
         </div>
       </header>
 

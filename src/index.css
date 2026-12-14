@@ -1629,12 +1629,13 @@ body {
   line-height: 1.1;
 }
 
-.company-logo {
-  display: block;
+.company-wordmark {
   flex: 0 0 auto;
-  width: 68px;
-  height: 68px;
-  object-fit: contain;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .app-layout {
@@ -1780,10 +1781,5 @@ body {
 
   .brand-title {
     font-size: clamp(1.15rem, 5.2vw, 1.45rem);
-  }
-
-  .company-logo {
-    width: 52px;
-    height: 52px;
   }
 }
