@@ -1,0 +1,1145 @@
+[
+  {
+    "id": "fruits",
+    "name": "Fruits",
+    "description": "Apples, bananas, and oranges photographed in varied lighting.",
+    "classes": [
+      {
+        "id": "apples",
+        "name": "Apples",
+        "images": [
+          {
+            "filename": "apples_01.jpg",
+            "url": "/datasets/fruits/apples/apples_01.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+          },
+          {
+            "filename": "apples_02.jpg",
+            "url": "/datasets/fruits/apples/apples_02.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raj%C4%8De1.jpg"
+          },
+          {
+            "filename": "apples_03.jpg",
+            "url": "/datasets/fruits/apples/apples_03.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomato_P5260299b.jpg"
+          },
+          {
+            "filename": "apples_04.jpg",
+            "url": "/datasets/fruits/apples/apples_04.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg"
+          },
+          {
+            "filename": "apples_05.jpg",
+            "url": "/datasets/fruits/apples/apples_05.jpg",
+            "license": "CC BY-SA 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Young_apple_trees_bearing_fruit_-_geograph.org.uk_-_1476095.jpg"
+          },
+          {
+            "filename": "apples_06.jpg",
+            "url": "/datasets/fruits/apples/apples_06.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beautiful_red_apple_01.jpg"
+          },
+          {
+            "filename": "apples_07.jpg",
+            "url": "/datasets/fruits/apples/apples_07.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_apple_on_a_plate_2017_A.jpg"
+          },
+          {
+            "filename": "apples_08.jpg",
+            "url": "/datasets/fruits/apples/apples_08.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Ranson_-_Apple_Tree_with_Red_Fruit_-_98.248_-_Museum_of_Fine_Arts.jpg"
+          },
+          {
+            "filename": "apples_09.jpg",
+            "url": "/datasets/fruits/apples/apples_09.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tree_with_red_apples_in_Barkedal_4.jpg"
+          },
+          {
+            "filename": "apples_10.jpg",
+            "url": "/datasets/fruits/apples/apples_10.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yasin_Red_Apple.jpg"
+          },
+          {
+            "filename": "apples_11.jpg",
+            "url": "/datasets/fruits/apples/apples_11.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Half_of_a_sliced_tomato_on_a_blue_background.jpg"
+          },
+          {
+            "filename": "apples_12.jpg",
+            "url": "/datasets/fruits/apples/apples_12.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangladeshi_Tomato.jpg"
+          },
+          {
+            "filename": "apples_13.jpg",
+            "url": "/datasets/fruits/apples/apples_13.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TW_%E8%8D%83%E7%81%A3_Tsuen_Wan_shop_fruit_red_apple_August_2025_N13P_03.jpg"
+          },
+          {
+            "filename": "apples_14.jpg",
+            "url": "/datasets/fruits/apples/apples_14.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TW_%E8%8D%83%E7%81%A3_Tsuen_Wan_shop_fruit_red_apple_August_2025_N13P_01.jpg"
+          },
+          {
+            "filename": "apples_15.jpg",
+            "url": "/datasets/fruits/apples/apples_15.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TW_%E8%8D%83%E7%81%A3_Tsuen_Wan_shop_fruit_red_apple_August_2025_N13P_02.jpg"
+          },
+          {
+            "filename": "apples_16.jpg",
+            "url": "/datasets/fruits/apples/apples_16.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:01_-_A_red_apple_with_heart-shaped_patch_on_a_plate.jpg"
+          },
+          {
+            "filename": "apples_17.jpg",
+            "url": "/datasets/fruits/apples/apples_17.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Red_Apple_(Whole_Fruit).jpg"
+          },
+          {
+            "filename": "apples_18.jpg",
+            "url": "/datasets/fruits/apples/apples_18.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomato_plant_2026_G2.jpg"
+          },
+          {
+            "filename": "apples_19.jpg",
+            "url": "/datasets/fruits/apples/apples_19.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomato_unripe.jpg"
+          },
+          {
+            "filename": "apples_20.jpg",
+            "url": "/datasets/fruits/apples/apples_20.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apple_tree_with_red-green_fruit_above_the_valley_near_Merano_-_2026-09-24_-_DSC00214.jpg"
+          }
+        ]
+      },
+      {
+        "id": "bananas",
+        "name": "Bananas",
+        "images": [
+          {
+            "filename": "bananas_01.jpg",
+            "url": "/datasets/fruits/bananas/bananas_01.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_yellow_bananas_dsc07775.jpg"
+          },
+          {
+            "filename": "bananas_02.jpg",
+            "url": "/datasets/fruits/bananas/bananas_02.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_and_yellow_bananas.jpg"
+          },
+          {
+            "filename": "bananas_03.jpg",
+            "url": "/datasets/fruits/bananas/bananas_03.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Elusive_Strawberry_Banana_(4853010035).jpg"
+          },
+          {
+            "filename": "bananas_04.jpg",
+            "url": "/datasets/fruits/bananas/bananas_04.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_fruit_%E4%B8%83%E5%80%8B%E6%A9%99%E8%89%B2_orange_%E9%A6%99%E8%95%89_banana_bright_yellow_%E8%86%A0%E8%A2%8B_pink_plastic_bag_March_2017_Lnv2_02.jpg"
+          },
+          {
+            "filename": "bananas_05.jpg",
+            "url": "/datasets/fruits/bananas/bananas_05.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_fruit_%E4%B8%83%E5%80%8B%E6%A9%99%E8%89%B2_orange_%E9%A6%99%E8%95%89_banana_bright_yellow_%E8%86%A0%E8%A2%8B_pink_plastic_bag_March_2017_Lnv2_01.jpg"
+          },
+          {
+            "filename": "bananas_06.jpg",
+            "url": "/datasets/fruits/bananas/bananas_06.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_fruit_%E9%A6%99%E8%95%89_banana_green_yellow_n_black_deep_blue_background_March_2017_Lnv2_03.jpg"
+          },
+          {
+            "filename": "bananas_07.jpg",
+            "url": "/datasets/fruits/bananas/bananas_07.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_fruit_%E9%A6%99%E8%95%89_banana_green_yellow_n_black_deep_blue_background_March_2017_Lnv2_02.jpg"
+          },
+          {
+            "filename": "bananas_08.jpg",
+            "url": "/datasets/fruits/bananas/bananas_08.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_fruit_%E9%A6%99%E8%95%89_banana_yellow_n_deep_red_background_November_2017_IX1_from_%E9%83%BD%E6%A8%82%E9%A3%9F%E5%93%81_Dole_Food_Company_USA_01.jpg"
+          },
+          {
+            "filename": "bananas_09.jpg",
+            "url": "/datasets/fruits/bananas/bananas_09.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_fruit_%E9%A6%99%E8%95%89_banana_yellow_n_deep_red_background_November_2017_IX1_from_%E9%83%BD%E6%A8%82%E9%A3%9F%E5%93%81_Dole_Food_Company_USA_02.jpg"
+          },
+          {
+            "filename": "bananas_10.jpg",
+            "url": "/datasets/fruits/bananas/bananas_10.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_on_black_background.jpg"
+          },
+          {
+            "filename": "bananas_11.jpg",
+            "url": "/datasets/fruits/bananas/bananas_11.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_on_whitebackground.jpg"
+          },
+          {
+            "filename": "bananas_12.jpg",
+            "url": "/datasets/fruits/bananas/bananas_12.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banana_on_blackbackground.jpg"
+          },
+          {
+            "filename": "bananas_13.jpg",
+            "url": "/datasets/fruits/bananas/bananas_13.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sonna_banana_(42670560485).jpg"
+          },
+          {
+            "filename": "bananas_14.jpg",
+            "url": "/datasets/fruits/bananas/bananas_14.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_yellow_food_%E5%9C%B0%E9%96%80_Del_Monte_brand_%E9%A6%99%E8%95%89_banana_December_2018_SSG_02.jpg"
+          },
+          {
+            "filename": "bananas_15.jpg",
+            "url": "/datasets/fruits/bananas/bananas_15.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_yellow_food_%E5%9C%B0%E9%96%80_Del_Monte_brand_%E9%A6%99%E8%95%89_banana_December_2018_SSG_01.jpg"
+          },
+          {
+            "filename": "bananas_16.jpg",
+            "url": "/datasets/fruits/bananas/bananas_16.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_food_%E7%94%9F%E6%9E%9C_fruit_yellow_%E9%A6%99%E8%95%89_banana_%E5%8E%BB%E7%9A%AE_peeling_February_2021_SS2_01.jpg"
+          },
+          {
+            "filename": "bananas_17.jpg",
+            "url": "/datasets/fruits/bananas/bananas_17.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_food_%E7%94%9F%E6%9E%9C_fruit_yellow_%E9%A6%99%E8%95%89_banana_%E5%8E%BB%E7%9A%AE_peeling_February_2021_SS2_02.jpg"
+          },
+          {
+            "filename": "bananas_18.jpg",
+            "url": "/datasets/fruits/bananas/bananas_18.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_food_%E7%94%9F%E6%9E%9C_fruit_yellow_%E9%A6%99%E8%95%89_banana_%E5%8E%BB%E7%9A%AE_peeling_February_2021_SS2_03.jpg"
+          },
+          {
+            "filename": "bananas_19.jpg",
+            "url": "/datasets/fruits/bananas/bananas_19.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_food_%E7%94%9F%E6%9E%9C_fruit_yellow_%E9%A6%99%E8%95%89_banana_%E5%8E%BB%E7%9A%AE_peeling_February_2021_SS2_04.jpg"
+          },
+          {
+            "filename": "bananas_20.jpg",
+            "url": "/datasets/fruits/bananas/bananas_20.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_food_%E7%94%9F%E6%9E%9C_fruit_yellow_%E9%A6%99%E8%95%89_banana_%E5%8E%BB%E7%9A%AE_peeling_February_2021_SS2_05.jpg"
+          }
+        ]
+      },
+      {
+        "id": "oranges",
+        "name": "Oranges",
+        "images": [
+          {
+            "filename": "oranges_01.jpg",
+            "url": "/datasets/fruits/oranges/oranges_01.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citrus_fruits.jpg"
+          },
+          {
+            "filename": "oranges_02.jpg",
+            "url": "/datasets/fruits/oranges/oranges_02.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orange-fruit-2.jpg"
+          },
+          {
+            "filename": "oranges_03.jpg",
+            "url": "/datasets/fruits/oranges/oranges_03.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg"
+          },
+          {
+            "filename": "oranges_04.jpg",
+            "url": "/datasets/fruits/oranges/oranges_04.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citrus_reticulata_fruit_2009_G1.jpg"
+          },
+          {
+            "filename": "oranges_05.jpg",
+            "url": "/datasets/fruits/oranges/oranges_05.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citrus_reticulata.jpg"
+          },
+          {
+            "filename": "oranges_06.jpg",
+            "url": "/datasets/fruits/oranges/oranges_06.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mandarin_Oranges_(Citrus_Reticulata).jpg"
+          },
+          {
+            "filename": "oranges_07.jpg",
+            "url": "/datasets/fruits/oranges/oranges_07.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg"
+          },
+          {
+            "filename": "oranges_08.jpg",
+            "url": "/datasets/fruits/oranges/oranges_08.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orange_Fruit_Close-up.jpg"
+          },
+          {
+            "filename": "oranges_09.jpg",
+            "url": "/datasets/fruits/oranges/oranges_09.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oranges!_(Imagicity_212).jpg"
+          },
+          {
+            "filename": "oranges_10.jpg",
+            "url": "/datasets/fruits/oranges/oranges_10.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Local_Orange_Variety_of_Kozan_-_Kozan_Yerli_Portakal_04.jpg"
+          },
+          {
+            "filename": "oranges_11.jpg",
+            "url": "/datasets/fruits/oranges/oranges_11.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_orange_(specifically,_the_sweet_orange)_is_the_fruit_of_the_citrus_species_Citrus_%C3%97_sinensis_in_the_family_Rutaceae.JPG"
+          },
+          {
+            "filename": "oranges_12.jpg",
+            "url": "/datasets/fruits/oranges/oranges_12.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apricots_Oranges_and_Saturn_Peaches_at_Broadstairs_Kent_England.jpg"
+          },
+          {
+            "filename": "oranges_13.jpg",
+            "url": "/datasets/fruits/oranges/oranges_13.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Open_refrigerator_with_food_at_night.jpg"
+          },
+          {
+            "filename": "oranges_14.jpg",
+            "url": "/datasets/fruits/oranges/oranges_14.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orange_gift_baskets_(9390516489).jpg"
+          },
+          {
+            "filename": "oranges_15.jpg",
+            "url": "/datasets/fruits/oranges/oranges_15.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orangy_Oranges.jpg"
+          },
+          {
+            "filename": "oranges_16.jpg",
+            "url": "/datasets/fruits/oranges/oranges_16.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blood_orange_slice.jpg"
+          },
+          {
+            "filename": "oranges_17.jpg",
+            "url": "/datasets/fruits/oranges/oranges_17.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oranges_of_Sa%C3%BAde_flea_market,_S%C3%A3o_Paulo,_Brazil.jpg"
+          },
+          {
+            "filename": "oranges_18.jpg",
+            "url": "/datasets/fruits/oranges/oranges_18.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orange_citrus_fruit_pulp_juicy_453452.jpg"
+          },
+          {
+            "filename": "oranges_19.jpg",
+            "url": "/datasets/fruits/oranges/oranges_19.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Citrus_fruit_on_a_Table.jpg"
+          },
+          {
+            "filename": "oranges_20.jpg",
+            "url": "/datasets/fruits/oranges/oranges_20.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orange_en_d%C3%A9composition_sur_fond_blanc.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vehicles",
+    "name": "Vehicles",
+    "description": "Bicycles, cars, and buses in everyday street scenes.",
+    "classes": [
+      {
+        "id": "bicycles",
+        "name": "Bicycles",
+        "images": [
+          {
+            "filename": "bicycles_01.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_01.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_Street_Parked_Bikes,_New_Orleans_2012.jpg"
+          },
+          {
+            "filename": "bicycles_02.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_02.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orange_Street_bicycle_park.jpg"
+          },
+          {
+            "filename": "bicycles_03.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_03.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parked_bicycle_in_the_streets_of_Amsterdam_in_spring_of_2013.jpg"
+          },
+          {
+            "filename": "bicycles_04.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_04.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rome_(Italy),_Bicycle_--_2013_--_4368.jpg"
+          },
+          {
+            "filename": "bicycles_05.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_05.jpg",
+            "license": "CC BY-SA 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parked_Bicycle_(5695778960).jpg"
+          },
+          {
+            "filename": "bicycles_06.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_06.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raleigh_bicycle_Main_Street_downtown_Montpelier_VT_August_2016.jpg"
+          },
+          {
+            "filename": "bicycles_07.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_07.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robin_Hood_bicycle_Main_Street_downtown_Montpelier_VT_August_2018.jpg"
+          },
+          {
+            "filename": "bicycles_08.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_08.jpg",
+            "license": "CC BY 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_parked_on_a_street_-_2011_(1504).jpg"
+          },
+          {
+            "filename": "bicycles_09.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_09.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycles_parked_behind_a_no_bicycle_parking_sign,_Groningen_(2020)_02.jpg"
+          },
+          {
+            "filename": "bicycles_10.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_10.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycles_parked_behind_a_no_bicycle_parking_sign,_Groningen_(2020)_01.jpg"
+          },
+          {
+            "filename": "bicycles_11.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_11.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Claude_Street_Treme_New_Orleans_Nov_2009_Parked_bicycles.jpg"
+          },
+          {
+            "filename": "bicycles_12.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_12.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_Taxis_Parked_Under_Traffic_Signs.jpg"
+          },
+          {
+            "filename": "bicycles_13.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_13.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fixed_bollard_bicycle_stand.jpg"
+          },
+          {
+            "filename": "bicycles_14.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_14.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_parked_at_a_no_bicycle_parking_sign,_Rotterdam-Centrum,_Rotterdam_(2020)_01.jpg"
+          },
+          {
+            "filename": "bicycles_15.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_15.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_parked_at_a_no_bicycle_parking_sign,_Rotterdam-Centrum,_Rotterdam_(2020)_02.jpg"
+          },
+          {
+            "filename": "bicycles_16.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_16.jpg",
+            "license": "CC BY-SA 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Solitary_bicycle_parked_in_Browns_Buildings_-_geograph.org.uk_-_1833914.jpg"
+          },
+          {
+            "filename": "bicycles_17.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_17.jpg",
+            "license": "CC BY-SA 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parked_bicycles_at_the_top_of_Ebury_Street_-_geograph.org.uk_-_2193218.jpg"
+          },
+          {
+            "filename": "bicycles_18.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_18.jpg",
+            "license": "CC BY-SA 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Street_sign_and_bicycles,_Folgate_Street_E1_-_geograph.org.uk_-_2568556.jpg"
+          },
+          {
+            "filename": "bicycles_19.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_19.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parked_bicycle_middle_of_Kensington_High_Street.jpg"
+          },
+          {
+            "filename": "bicycles_20.jpg",
+            "url": "/datasets/vehicles/bicycles/bicycles_20.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masjid_Agung_Bicycle_Park.jpg"
+          }
+        ]
+      },
+      {
+        "id": "cars",
+        "name": "Cars",
+        "images": [
+          {
+            "filename": "cars_01.jpg",
+            "url": "/datasets/vehicles/cars/cars_01.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sedan_Plowshare_Crater.jpg"
+          },
+          {
+            "filename": "cars_02.jpg",
+            "url": "/datasets/vehicles/cars/cars_02.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chevrolet-Cobalt-Coupe.JPG"
+          },
+          {
+            "filename": "cars_03.jpg",
+            "url": "/datasets/vehicles/cars/cars_03.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:1924_Packard_Sedan_-_Front.jpg"
+          },
+          {
+            "filename": "cars_04.jpg",
+            "url": "/datasets/vehicles/cars/cars_04.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Packard_1934_Sedan_at_Ft_Lauderdale_Antique_Car_Museum.jpg"
+          },
+          {
+            "filename": "cars_05.jpg",
+            "url": "/datasets/vehicles/cars/cars_05.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:1995-1996_Holden_VS_Statesman_sedan_01.jpg"
+          },
+          {
+            "filename": "cars_06.jpg",
+            "url": "/datasets/vehicles/cars/cars_06.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Stadtjubil%C3%A4um_700_Jahre,_Umzug_(L%C3%BCdinghauser_Stra%C3%9Fe)_--_2011_--_0978.jpg"
+          },
+          {
+            "filename": "cars_07.jpg",
+            "url": "/datasets/vehicles/cars/cars_07.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Auto_--_2014_--_3994.jpg"
+          },
+          {
+            "filename": "cars_08.jpg",
+            "url": "/datasets/vehicles/cars/cars_08.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Holden_Commodore_(VN)_Executive_sedan_(2015-06-18)_01.jpg"
+          },
+          {
+            "filename": "cars_09.jpg",
+            "url": "/datasets/vehicles/cars/cars_09.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:1973_AMC_Ambassador_Brougham_sedan_in_beige_with_cinnamon_and_a_401_V8_at_2015_Macungie_show_06.jpg"
+          },
+          {
+            "filename": "cars_10.jpg",
+            "url": "/datasets/vehicles/cars/cars_10.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_E180_sedan_China_2015-04-20.jpg"
+          },
+          {
+            "filename": "cars_11.jpg",
+            "url": "/datasets/vehicles/cars/cars_11.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_E180_sedan_02_China_2015-04-06.jpg"
+          },
+          {
+            "filename": "cars_12.jpg",
+            "url": "/datasets/vehicles/cars/cars_12.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_E180_sedan_China_2016-04-01.jpg"
+          },
+          {
+            "filename": "cars_13.jpg",
+            "url": "/datasets/vehicles/cars/cars_13.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cadillac_Sedan_de_Ville_BW_2017-07-16_13-24-59.jpg"
+          },
+          {
+            "filename": "cars_14.jpg",
+            "url": "/datasets/vehicles/cars/cars_14.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilmore_Car_Museum_1948_Tucker_48_Sedan_(34546688291).jpg"
+          },
+          {
+            "filename": "cars_15.jpg",
+            "url": "/datasets/vehicles/cars/cars_15.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilmore_Car_Museum_1948_Tucker_48_Sedan_(34515223622).jpg"
+          },
+          {
+            "filename": "cars_16.jpg",
+            "url": "/datasets/vehicles/cars/cars_16.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilmore_Car_Museum_1948_Tucker_48_Sedan_(34546645241).jpg"
+          },
+          {
+            "filename": "cars_17.jpg",
+            "url": "/datasets/vehicles/cars/cars_17.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilmore_Car_Museum_1948_Tucker_48_Sedan_(34676995195).jpg"
+          },
+          {
+            "filename": "cars_18.jpg",
+            "url": "/datasets/vehicles/cars/cars_18.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilmore_Car_Museum_1948_Tucker_48_Sedan_(34292056180).jpg"
+          },
+          {
+            "filename": "cars_19.jpg",
+            "url": "/datasets/vehicles/cars/cars_19.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilmore_Car_Museum_1948_Tucker_48_Sedan_(34515229322).jpg"
+          },
+          {
+            "filename": "cars_20.jpg",
+            "url": "/datasets/vehicles/cars/cars_20.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilmore_Car_Museum_1948_Tucker_%2748_Sedan_(34301775910).jpg"
+          }
+        ]
+      },
+      {
+        "id": "buses",
+        "name": "Buses",
+        "images": [
+          {
+            "filename": "buses_01.jpg",
+            "url": "/datasets/vehicles/buses/buses_01.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:New_York_City_Transit_Bus_New_Flyer_DH60F_On_M15_South_Ferry.JPG"
+          },
+          {
+            "filename": "buses_02.jpg",
+            "url": "/datasets/vehicles/buses/buses_02.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_bus_in_Agra.jpg"
+          },
+          {
+            "filename": "buses_03.jpg",
+            "url": "/datasets/vehicles/buses/buses_03.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saskatoon_Transit_bus_interior.jpg"
+          },
+          {
+            "filename": "buses_04.jpg",
+            "url": "/datasets/vehicles/buses/buses_04.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bus_on_a_Quebec_City_street.jpg"
+          },
+          {
+            "filename": "buses_05.jpg",
+            "url": "/datasets/vehicles/buses/buses_05.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:RTS_Bus_of_MTA_New_York_City_Transit.jpg"
+          },
+          {
+            "filename": "buses_06.jpg",
+            "url": "/datasets/vehicles/buses/buses_06.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:20140904_144_Torrance_Transit_@_LAX_City_Bus_Center_(16165168517).jpg"
+          },
+          {
+            "filename": "buses_07.jpg",
+            "url": "/datasets/vehicles/buses/buses_07.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torrance_Transit_346_8_(Rear)_LAX_City_Bus_Center_11-Mar-2019_(33480023418).jpg"
+          },
+          {
+            "filename": "buses_08.jpg",
+            "url": "/datasets/vehicles/buses/buses_08.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torrance_Transit_346_8_LAX_City_Bus_Center_11-Mar-2019_(33480024088).jpg"
+          },
+          {
+            "filename": "buses_09.jpg",
+            "url": "/datasets/vehicles/buses/buses_09.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torrance_Transit_338_8_LAX_City_Bus_Center_11-Mar-2019_(46441151295).jpg"
+          },
+          {
+            "filename": "buses_10.jpg",
+            "url": "/datasets/vehicles/buses/buses_10.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torrance_Transit_347_8_LAX_City_Bus_Center_27-Feb-2019_(46320310015).jpg"
+          },
+          {
+            "filename": "buses_11.jpg",
+            "url": "/datasets/vehicles/buses/buses_11.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_bus_stop.jpg"
+          },
+          {
+            "filename": "buses_12.jpg",
+            "url": "/datasets/vehicles/buses/buses_12.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_bus_in_Ko%C5%84skie,_Poland._2020.jpg"
+          },
+          {
+            "filename": "buses_13.jpg",
+            "url": "/datasets/vehicles/buses/buses_13.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_Bus.jpg"
+          },
+          {
+            "filename": "buses_14.jpg",
+            "url": "/datasets/vehicles/buses/buses_14.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_bus_at_the_Savornin_Lohmanstraat.jpg"
+          },
+          {
+            "filename": "buses_15.jpg",
+            "url": "/datasets/vehicles/buses/buses_15.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:BYD_K9RA_Gemilang_Eco_City_Bus_Transit_Systems.jpg"
+          },
+          {
+            "filename": "buses_16.jpg",
+            "url": "/datasets/vehicles/buses/buses_16.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malm%C3%B6_electric_bus.jpg"
+          },
+          {
+            "filename": "buses_17.jpg",
+            "url": "/datasets/vehicles/buses/buses_17.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esl%C3%B6v_City_bus_1.jpg"
+          },
+          {
+            "filename": "buses_18.jpg",
+            "url": "/datasets/vehicles/buses/buses_18.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Landskrona_City_bus_1.jpg"
+          },
+          {
+            "filename": "buses_19.jpg",
+            "url": "/datasets/vehicles/buses/buses_19.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C4%8Cernivci_vul._Franka_city_bus.jpg"
+          },
+          {
+            "filename": "buses_20.jpg",
+            "url": "/datasets/vehicles/buses/buses_20.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_Line_Bus_SCC_Transit_Center_2023.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "animals",
+    "name": "Animals",
+    "description": "Cats, dogs, and birds for multi-class animal recognition.",
+    "classes": [
+      {
+        "id": "cats",
+        "name": "Cats",
+        "images": [
+          {
+            "filename": "cats_01.jpg",
+            "url": "/datasets/animals/cats/cats_01.jpg",
+            "license": "CC BY-SA 2.5",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domestic_cat_cropped.jpg"
+          },
+          {
+            "filename": "cats_02.jpg",
+            "url": "/datasets/animals/cats/cats_02.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cat_December_2009-1.jpg"
+          },
+          {
+            "filename": "cats_03.jpg",
+            "url": "/datasets/animals/cats/cats_03.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg"
+          },
+          {
+            "filename": "cats_04.jpg",
+            "url": "/datasets/animals/cats/cats_04.jpg",
+            "license": "CC BY 2.0 fr",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tired_20-year-old_cat.jpg"
+          },
+          {
+            "filename": "cats_05.jpg",
+            "url": "/datasets/animals/cats/cats_05.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cat_August_2010-3.jpg"
+          },
+          {
+            "filename": "cats_06.jpg",
+            "url": "/datasets/animals/cats/cats_06.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg"
+          },
+          {
+            "filename": "cats_07.jpg",
+            "url": "/datasets/animals/cats/cats_07.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domestic_cat_2011_G02.jpg"
+          },
+          {
+            "filename": "cats_08.jpg",
+            "url": "/datasets/animals/cats/cats_08.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tabby-cat-domestic-shorthair-force.jpg"
+          },
+          {
+            "filename": "cats_09.jpg",
+            "url": "/datasets/animals/cats/cats_09.jpg",
+            "license": "CC BY 3.0 us",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Felis_catus_(domestic_cat).jpg"
+          },
+          {
+            "filename": "cats_10.jpg",
+            "url": "/datasets/animals/cats/cats_10.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cat_Iran.jpg"
+          },
+          {
+            "filename": "cats_11.jpg",
+            "url": "/datasets/animals/cats/cats_11.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cat_March_2010-1a.jpg"
+          },
+          {
+            "filename": "cats_12.jpg",
+            "url": "/datasets/animals/cats/cats_12.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tuxedo_domestic_short_hair_cat_eats_kitty_grass.jpg"
+          },
+          {
+            "filename": "cats_13.jpg",
+            "url": "/datasets/animals/cats/cats_13.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domestic_cat_in_the_grass.JPG"
+          },
+          {
+            "filename": "cats_14.jpg",
+            "url": "/datasets/animals/cats/cats_14.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domestic_Cat_(Felis_catus).jpg"
+          },
+          {
+            "filename": "cats_15.jpg",
+            "url": "/datasets/animals/cats/cats_15.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Felis_catus-_whiskers_of_a_Domestic_Cat_from_Kerala_01.jpg"
+          },
+          {
+            "filename": "cats_16.jpg",
+            "url": "/datasets/animals/cats/cats_16.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Felis_catus-_whiskers_of_a_Domestic_Cat_from_Kerala_02.jpg"
+          },
+          {
+            "filename": "cats_17.jpg",
+            "url": "/datasets/animals/cats/cats_17.jpg",
+            "license": "CC BY-SA 3.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domestic_Cat_Face_Shot.jpg"
+          },
+          {
+            "filename": "cats_18.jpg",
+            "url": "/datasets/animals/cats/cats_18.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domestic_cat_in_natural_environment.jpg"
+          },
+          {
+            "filename": "cats_19.jpg",
+            "url": "/datasets/animals/cats/cats_19.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_cat_portraits.jpg"
+          },
+          {
+            "filename": "cats_20.jpg",
+            "url": "/datasets/animals/cats/cats_20.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Long_Haired_Tabby_Domestic_Cat_Face.jpg"
+          }
+        ]
+      },
+      {
+        "id": "dogs",
+        "name": "Dogs",
+        "images": [
+          {
+            "filename": "dogs_01.jpg",
+            "url": "/datasets/animals/dogs/dogs_01.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Te_Puni_Maori_Chief.jpg"
+          },
+          {
+            "filename": "dogs_02.jpg",
+            "url": "/datasets/animals/dogs/dogs_02.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cat_and_Dog.jpg"
+          },
+          {
+            "filename": "dogs_03.jpg",
+            "url": "/datasets/animals/dogs/dogs_03.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Glass_of_Lemonade,_attributed_to_Gerard_ter_Borch.jpg"
+          },
+          {
+            "filename": "dogs_04.jpg",
+            "url": "/datasets/animals/dogs/dogs_04.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curious_Eyes.jpg"
+          },
+          {
+            "filename": "dogs_05.jpg",
+            "url": "/datasets/animals/dogs/dogs_05.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dog,_portrait,_woman,_fur_coat,_rock,_pine_forest_Fortepan_52508.jpg"
+          },
+          {
+            "filename": "dogs_06.jpg",
+            "url": "/datasets/animals/dogs/dogs_06.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domestic-Dog-Canis-lupus-familiaris.jpg"
+          },
+          {
+            "filename": "dogs_07.jpg",
+            "url": "/datasets/animals/dogs/dogs_07.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lea_the_Cat_-_Fellegara,_Scandiano,_Reggio_Emilia,_Italy_-_April_7,_2013.jpg"
+          },
+          {
+            "filename": "dogs_08.jpg",
+            "url": "/datasets/animals/dogs/dogs_08.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22I_Know_Your_Kind,_CogDog%22_(15150618161).jpg"
+          },
+          {
+            "filename": "dogs_09.jpg",
+            "url": "/datasets/animals/dogs/dogs_09.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mungakahu,_chief_of_Motupoi,_and_his_wife,_Ko_Mari._George_French_Angas_delt;_J._W._Giles_lith._Plate_27._1847.jpg"
+          },
+          {
+            "filename": "dogs_10.jpg",
+            "url": "/datasets/animals/dogs/dogs_10.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Probably_J._Walton,_ca_1900.jpg"
+          },
+          {
+            "filename": "dogs_11.jpg",
+            "url": "/datasets/animals/dogs/dogs_11.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Christmas_at_Dan_Beck%27s.%22.jpg"
+          },
+          {
+            "filename": "dogs_12.jpg",
+            "url": "/datasets/animals/dogs/dogs_12.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81895-1).jpg"
+          },
+          {
+            "filename": "dogs_13.jpg",
+            "url": "/datasets/animals/dogs/dogs_13.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81895-2).jpg"
+          },
+          {
+            "filename": "dogs_14.jpg",
+            "url": "/datasets/animals/dogs/dogs_14.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81890-2).jpg"
+          },
+          {
+            "filename": "dogs_15.jpg",
+            "url": "/datasets/animals/dogs/dogs_15.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81890-1).jpg"
+          },
+          {
+            "filename": "dogs_16.jpg",
+            "url": "/datasets/animals/dogs/dogs_16.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_seated_with_dogs_in_a_domestic_setting_(AM_81892-1).jpg"
+          },
+          {
+            "filename": "dogs_17.jpg",
+            "url": "/datasets/animals/dogs/dogs_17.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_seated_with_dogs_in_a_domestic_setting_(AM_81892-2).jpg"
+          },
+          {
+            "filename": "dogs_18.jpg",
+            "url": "/datasets/animals/dogs/dogs_18.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81893-1).jpg"
+          },
+          {
+            "filename": "dogs_19.jpg",
+            "url": "/datasets/animals/dogs/dogs_19.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81893-2).jpg"
+          },
+          {
+            "filename": "dogs_20.jpg",
+            "url": "/datasets/animals/dogs/dogs_20.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:BW_-_Queen_Charlotte_(1744-1818).jpg"
+          }
+        ]
+      },
+      {
+        "id": "birds",
+        "name": "Birds",
+        "images": [
+          {
+            "filename": "birds_01.jpg",
+            "url": "/datasets/animals/birds/birds_01.jpg",
+            "license": "CC BY 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black-Capped_Chickadee_(13910880611).jpg"
+          },
+          {
+            "filename": "birds_02.jpg",
+            "url": "/datasets/animals/birds/birds_02.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Willow_Flycatcher_-_DPLA_-_10a1c4b3046a8db98b9bceae092b778d.jpg"
+          },
+          {
+            "filename": "birds_03.jpg",
+            "url": "/datasets/animals/birds/birds_03.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prinia_flaviventris_(Yellow-bellied_Prinia)_Perenjak_rawa.jpg"
+          },
+          {
+            "filename": "birds_04.jpg",
+            "url": "/datasets/animals/birds/birds_04.jpg",
+            "license": "CC BY-SA 2.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Everyone_can_sing_(26164192805).jpg"
+          },
+          {
+            "filename": "birds_05.jpg",
+            "url": "/datasets/animals/birds/birds_05.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Northern_Mockingbird,_Ocmulgee_Mounds,_Bibb_County,_Georgia_(299fe86d-f8d5-433e-9f9c-54db17536520).jpg"
+          },
+          {
+            "filename": "birds_06.jpg",
+            "url": "/datasets/animals/birds/birds_06.jpg",
+            "license": "CC BY 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asian_Barred_Owlet_Facts.jpg"
+          },
+          {
+            "filename": "birds_07.jpg",
+            "url": "/datasets/animals/birds/birds_07.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Employee_Photo_Contest_(53367148183).jpg"
+          },
+          {
+            "filename": "birds_08.jpg",
+            "url": "/datasets/animals/birds/birds_08.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dark-eyed_junco_perched_on_branch_-_DPLA_-_0a3ca2165fc428e91af175df9aaee425.jpg"
+          },
+          {
+            "filename": "birds_09.jpg",
+            "url": "/datasets/animals/birds/birds_09.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bullock%27s_oriole_-_DPLA_-_36e6b45be36c601dda02c86a0a6c9e14.jpg"
+          },
+          {
+            "filename": "birds_10.jpg",
+            "url": "/datasets/animals/birds/birds_10.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Common_Yellowthroat_-_DPLA_-_3dcb0c39e44ad493e2a80a2668c8d42b.jpg"
+          },
+          {
+            "filename": "birds_11.jpg",
+            "url": "/datasets/animals/birds/birds_11.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sparrow_-_DPLA_-_3fa3c24afd1b3e59b4e323e407b51b05.jpg"
+          },
+          {
+            "filename": "birds_12.jpg",
+            "url": "/datasets/animals/birds/birds_12.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dark-eyed_junco_on_branch_-_DPLA_-_6e2ebfaacf36d81381862c9f833fe673.jpg"
+          },
+          {
+            "filename": "birds_13.jpg",
+            "url": "/datasets/animals/birds/birds_13.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nashville_Warbler_(male)_-_DPLA_-_ab69759c022472bee7fb60f8f13ef225.jpg"
+          },
+          {
+            "filename": "birds_14.jpg",
+            "url": "/datasets/animals/birds/birds_14.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lazuli_Bunting_-_DPLA_-_b0b86890b89ad35b8a1b24d291de67eb.jpg"
+          },
+          {
+            "filename": "birds_15.jpg",
+            "url": "/datasets/animals/birds/birds_15.jpg",
+            "license": "Public domain",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lesser_Goldfinch_-_DPLA_-_d9944318ebdd6e2310efe75f7304a05e.jpg"
+          },
+          {
+            "filename": "birds_16.jpg",
+            "url": "/datasets/animals/birds/birds_16.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:European_Stonechat_(Saxicola_rubicola).jpg"
+          },
+          {
+            "filename": "birds_17.jpg",
+            "url": "/datasets/animals/birds/birds_17.jpg",
+            "license": "CC BY-SA 4.0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grey-backed_tailorbird.jpg"
+          },
+          {
+            "filename": "birds_18.jpg",
+            "url": "/datasets/animals/birds/birds_18.jpg",
+            "license": "CC0",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Azure_Ember.png"
+          }
+        ]
+      }
+    ]
+  }
+]
