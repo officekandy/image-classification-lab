@@ -903,128 +903,128 @@
       {
         "id": "dogs",
         "name": "Dogs",
-        "images": [
-          {
-            "filename": "dogs_01.jpg",
-            "url": "/datasets/animals/dogs/dogs_01.jpg",
-            "license": "Public domain",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Te_Puni_Maori_Chief.jpg"
-          },
-          {
-            "filename": "dogs_02.jpg",
-            "url": "/datasets/animals/dogs/dogs_02.jpg",
-            "license": "Public domain",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cat_and_Dog.jpg"
-          },
-          {
-            "filename": "dogs_03.jpg",
-            "url": "/datasets/animals/dogs/dogs_03.jpg",
-            "license": "Public domain",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Glass_of_Lemonade,_attributed_to_Gerard_ter_Borch.jpg"
-          },
-          {
-            "filename": "dogs_04.jpg",
-            "url": "/datasets/animals/dogs/dogs_04.jpg",
-            "license": "CC BY-SA 4.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curious_Eyes.jpg"
-          },
-          {
-            "filename": "dogs_05.jpg",
-            "url": "/datasets/animals/dogs/dogs_05.jpg",
-            "license": "Public domain",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dog,_portrait,_woman,_fur_coat,_rock,_pine_forest_Fortepan_52508.jpg"
-          },
-          {
-            "filename": "dogs_06.jpg",
-            "url": "/datasets/animals/dogs/dogs_06.jpg",
-            "license": "Public domain",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Domestic-Dog-Canis-lupus-familiaris.jpg"
-          },
-          {
-            "filename": "dogs_07.jpg",
-            "url": "/datasets/animals/dogs/dogs_07.jpg",
-            "license": "CC BY 4.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lea_the_Cat_-_Fellegara,_Scandiano,_Reggio_Emilia,_Italy_-_April_7,_2013.jpg"
-          },
-          {
-            "filename": "dogs_08.jpg",
-            "url": "/datasets/animals/dogs/dogs_08.jpg",
-            "license": "CC BY 2.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22I_Know_Your_Kind,_CogDog%22_(15150618161).jpg"
-          },
-          {
-            "filename": "dogs_09.jpg",
-            "url": "/datasets/animals/dogs/dogs_09.jpg",
-            "license": "Public domain",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mungakahu,_chief_of_Motupoi,_and_his_wife,_Ko_Mari._George_French_Angas_delt;_J._W._Giles_lith._Plate_27._1847.jpg"
-          },
-          {
-            "filename": "dogs_10.jpg",
-            "url": "/datasets/animals/dogs/dogs_10.jpg",
-            "license": "Public domain",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Probably_J._Walton,_ca_1900.jpg"
-          },
-          {
-            "filename": "dogs_11.jpg",
-            "url": "/datasets/animals/dogs/dogs_11.jpg",
-            "license": "Public domain",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Christmas_at_Dan_Beck%27s.%22.jpg"
-          },
-          {
-            "filename": "dogs_12.jpg",
-            "url": "/datasets/animals/dogs/dogs_12.jpg",
-            "license": "CC BY 4.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81895-1).jpg"
-          },
-          {
-            "filename": "dogs_13.jpg",
-            "url": "/datasets/animals/dogs/dogs_13.jpg",
-            "license": "CC BY 4.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81895-2).jpg"
-          },
-          {
-            "filename": "dogs_14.jpg",
-            "url": "/datasets/animals/dogs/dogs_14.jpg",
-            "license": "CC BY 4.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81890-2).jpg"
-          },
-          {
-            "filename": "dogs_15.jpg",
-            "url": "/datasets/animals/dogs/dogs_15.jpg",
-            "license": "CC BY 4.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81890-1).jpg"
-          },
-          {
-            "filename": "dogs_16.jpg",
-            "url": "/datasets/animals/dogs/dogs_16.jpg",
-            "license": "CC BY 4.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_seated_with_dogs_in_a_domestic_setting_(AM_81892-1).jpg"
-          },
-          {
-            "filename": "dogs_17.jpg",
-            "url": "/datasets/animals/dogs/dogs_17.jpg",
-            "license": "CC BY 4.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_seated_with_dogs_in_a_domestic_setting_(AM_81892-2).jpg"
-          },
-          {
-            "filename": "dogs_18.jpg",
-            "url": "/datasets/animals/dogs/dogs_18.jpg",
-            "license": "CC BY 4.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81893-1).jpg"
-          },
-          {
-            "filename": "dogs_19.jpg",
-            "url": "/datasets/animals/dogs/dogs_19.jpg",
-            "license": "CC BY 4.0",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_woman_with_two_dogs_in_a_domestic_setting_(AM_81893-2).jpg"
-          },
-          {
-            "filename": "dogs_20.jpg",
-            "url": "/datasets/animals/dogs/dogs_20.jpg",
-            "license": "Public domain",
-            "sourceUrl": "https://commons.wikimedia.org/wiki/File:BW_-_Queen_Charlotte_(1744-1818).jpg"
-          }
-        ]
+        "images":           [
+            {
+              "filename": "dogs_01.jpg",
+              "url": "/datasets/animals/dogs/dogs_01.jpg",
+              "license": "CC BY-SA 4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:20110425_German_Shepherd_Dog_8505.jpg"
+            },
+            {
+              "filename": "dogs_02.jpg",
+              "url": "/datasets/animals/dogs/dogs_02.jpg",
+              "license": "CC BY-SA 3.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Dog_relaxing_on_a_hot_summer_day.jpg"
+            },
+            {
+              "filename": "dogs_03.jpg",
+              "url": "/datasets/animals/dogs/dogs_03.jpg",
+              "license": "CC BY-SA 4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_dog_plays_in_the_water_-_Nathan_Phillips_Square.jpg"
+            },
+            {
+              "filename": "dogs_04.jpg",
+              "url": "/datasets/animals/dogs/dogs_04.jpg",
+              "license": "CC BY-SA 2.5",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alaskan_Malamute_R_Bartz.jpg"
+            },
+            {
+              "filename": "dogs_05.jpg",
+              "url": "/datasets/animals/dogs/dogs_05.jpg",
+              "license": "CC BY 2.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Australian_Cattle_Dog_portrait.jpg"
+            },
+            {
+              "filename": "dogs_06.jpg",
+              "url": "/datasets/animals/dogs/dogs_06.jpg",
+              "license": "CC BY 2.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bernese_Mountain_Dog_portrait.jpg"
+            },
+            {
+              "filename": "dogs_07.jpg",
+              "url": "/datasets/animals/dogs/dogs_07.jpg",
+              "license": "CC BY-SA 4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_crested_dog_on_the_beach_(92659).jpg"
+            },
+            {
+              "filename": "dogs_08.jpg",
+              "url": "/datasets/animals/dogs/dogs_08.jpg",
+              "license": "CC BY 4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:DSC09851_Search_and_Rescue_Dog,_Austrian_Red_Cross_Perchtoldsdorf,_2024-10.jpg"
+            },
+            {
+              "filename": "dogs_09.jpg",
+              "url": "/datasets/animals/dogs/dogs_09.jpg",
+              "license": "CC BY-SA 4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dog_I.jpg"
+            },
+            {
+              "filename": "dogs_10.jpg",
+              "url": "/datasets/animals/dogs/dogs_10.jpg",
+              "license": "CC BY 4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dog_portrait_Budapest.jpg"
+            },
+            {
+              "filename": "dogs_11.jpg",
+              "url": "/datasets/animals/dogs/dogs_11.jpg",
+              "license": "CC BY 2.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reclining_black_dog.jpg"
+            },
+            {
+              "filename": "dogs_12.jpg",
+              "url": "/datasets/animals/dogs/dogs_12.jpg",
+              "license": "CC BY-SA 2.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Windblown_Dog_(6842470452).jpg"
+            },
+            {
+              "filename": "dogs_13.jpg",
+              "url": "/datasets/animals/dogs/dogs_13.jpg",
+              "license": "CC BY-SA 3.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:German-Shepherd-dog-rainbow-shake.jpg"
+            },
+            {
+              "filename": "dogs_14.jpg",
+              "url": "/datasets/animals/dogs/dogs_14.jpg",
+              "license": "CC BY-SA 4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heterochromia_dog,_Struga.jpg"
+            },
+            {
+              "filename": "dogs_15.jpg",
+              "url": "/datasets/animals/dogs/dogs_15.jpg",
+              "license": "CC BY-SA 4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samoyed_dog_two_year_old_female_dllu.jpg"
+            },
+            {
+              "filename": "dogs_16.jpg",
+              "url": "/datasets/animals/dogs/dogs_16.jpg",
+              "license": "CC0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dog_in_Chacachacare.jpg"
+            },
+            {
+              "filename": "dogs_17.jpg",
+              "url": "/datasets/animals/dogs/dogs_17.jpg",
+              "license": "CC BY 4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dog_in_Wae_Rebo_village,_Flores_Island,_Indonesia,_20250824_0720_2989.jpg"
+            },
+            {
+              "filename": "dogs_18.jpg",
+              "url": "/datasets/animals/dogs/dogs_18.jpg",
+              "license": "CC BY-SA 4.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liver_yellow_dog_in_the_water_looking_at_viewer_at_golden_hour_in_Don_Det_Laos.jpg"
+            },
+            {
+              "filename": "dogs_19.jpg",
+              "url": "/datasets/animals/dogs/dogs_19.jpg",
+              "license": "CC0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mixed-breed_dogs_in_Serles.jpg"
+            },
+            {
+              "filename": "dogs_20.jpg",
+              "url": "/datasets/animals/dogs/dogs_20.jpg",
+              "license": "CC BY-SA 3.0",
+              "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murgjo_Sharr_Mountain_Dog_Nedi_Limani.jpg"
+            }
+          ]
       },
       {
         "id": "birds",

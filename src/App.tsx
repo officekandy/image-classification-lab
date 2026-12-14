@@ -5,6 +5,7 @@ import { CollectScreen } from './components/CollectScreen'
 import { TrainScreen } from './components/TrainScreen'
 import { TryScreen } from './components/TryScreen'
 import { LearningNotes } from './components/LearningNotes'
+import { publicAssetUrl } from './publicAssets'
 import {
   computeEmbeddingFromDataUrl,
   computeMissingEmbeddings,
@@ -60,6 +61,7 @@ function applyClassPalette(classes: ClassDef[]): ClassDef[] {
 
 export default function App() {
   const [step, setStep] = useState<StepId>('collect')
+  const [showIemaLogo, setShowIemaLogo] = useState(true)
   const [showLearningLibrary, setShowLearningLibrary] = useState(false)
   const [datasetTitle, setDatasetTitle] = useState('Loading...')
   const [manifest, setManifest] = useState<DatasetManifestEntry[]>([])
@@ -668,7 +670,16 @@ export default function App() {
       <header className="top-nav">
         <div className="brand">
           <span className="brand-title">Image classification lab</span>
-          <span className="company-wordmark">IEMA</span>
+          {showIemaLogo ? (
+            <img
+              src={publicAssetUrl('IEMA Logo trademarked.jpg')}
+              alt="IEMA logo"
+              className="company-logo"
+              onError={() => setShowIemaLogo(false)}
+            />
+          ) : (
+            <span className="company-wordmark">IEMA</span>
+          )}
         </div>
       </header>
 

@@ -1638,6 +1638,14 @@ body {
   letter-spacing: 0.08em;
 }
 
+.company-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
 .app-layout {
   display: grid;
   flex: 1;
@@ -1781,5 +1789,10 @@ body {
 
   .brand-title {
     font-size: clamp(1.15rem, 5.2vw, 1.45rem);
+  }
+
+  .company-logo {
+    width: 52px;
+    height: 52px;
   }
 }

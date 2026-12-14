@@ -3,3 +3,5 @@ dist
 .DS_Store
 *.tsbuildinfo
 /IEMA Logo trademarked.jpg
+/public/IEMA Logo trademarked.jpg
+/release

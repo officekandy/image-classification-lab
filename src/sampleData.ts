@@ -1,4 +1,5 @@
 import { flagDuplicates, processImageSource } from './imageUtils'
+import { publicAssetUrl } from './publicAssets'
 import {
   CLASS_PALETTE,
   type ClassDef,
@@ -20,7 +21,7 @@ function mulberry32(seed: number): () => number {
 }
 
 export async function fetchDatasetManifest(): Promise<DatasetManifestEntry[]> {
-  const res = await fetch('/datasets/manifest.json')
+  const res = await fetch(publicAssetUrl('datasets/manifest.json'))
   if (!res.ok) {
     throw new Error(`Could not load dataset hub manifest (${res.status})`)
   }
@@ -42,7 +43,7 @@ export async function loadStarterDatasetFromHub(
   for (const cls of entry.classes.slice(0, 5)) {
     for (let i = 0; i < cls.images.length; i++) {
       const imgInfo = cls.images[i]
-      const { dataUrl, hash } = await processImageSource(imgInfo.url)
+      const { dataUrl, hash } = await processImageSource(publicAssetUrl(imgInfo.url))
       rawSamples.push({
         id: `${entry.id}-${cls.id}-${i + 1}`,
         filename: imgInfo.filename,

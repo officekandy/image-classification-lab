@@ -1,9 +1,10 @@
 import * as tf from '@tensorflow/tfjs'
 import { getCachedEmbeddingKeys, putCachedEmbedding } from './storage'
+import { publicAssetUrl } from './publicAssets'
 import type { SampleImage } from './types'
 
 export const FEATURE_EXTRACTOR_ID = 'mobilenet_v1_050_224' as const
-const MODEL_URL = '/mobilenet_v1_050_224/model.json'
+const MODEL_URL = publicAssetUrl('mobilenet_v1_050_224/model.json')
 const EMBEDDING_LAYER_NAME = 'global_average_pooling2d_1'
 const IMAGE_SIZE = 224
 let modelPromise: Promise<tf.LayersModel> | null = null
