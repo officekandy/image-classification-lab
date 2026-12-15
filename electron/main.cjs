@@ -5,6 +5,15 @@ const { pathToFileURL } = require('node:url')
 const APP_ORIGIN = 'app://bundle'
 const DIST_DIRECTORY = resolve(__dirname, '..', 'dist')
 
+function isAppUrl(value) {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'app:' && url.host === 'bundle'
+  } catch {
+    return false
+  }
+}
+
 protocol.registerSchemesAsPrivileged([
   {
     scheme: 'app',
@@ -63,7 +72,7 @@ function createWindow() {
     return { action: 'deny' }
   })
   window.webContents.on('will-navigate', (event, url) => {
-    if (new URL(url).origin !== APP_ORIGIN) {
+    if (!isAppUrl(url)) {
       event.preventDefault()
       openExternalUrl(url)
     }
@@ -75,8 +84,16 @@ function createWindow() {
 app.whenReady().then(() => {
   registerAppProtocol()
   session.defaultSession.setPermissionRequestHandler((webContents, permission, callback, details) => {
-    const isAppPage = new URL(webContents.getURL()).origin === APP_ORIGIN
-    callback(permission === 'media' && details.mediaTypes?.includes('video') === true && isAppPage)
+    const allowsCamera = permission === 'media'
+      && details.mediaTypes?.includes('video') === true
+      && details.mediaTypes.includes('audio') === false
+      && isAppUrl(webContents.getURL())
+    callback(allowsCamera)
+  })
+  session.defaultSession.setPermissionCheckHandler((_webContents, permission, requestingOrigin, details) => {
+    return permission === 'media'
+      && details.mediaType === 'video'
+      && isAppUrl(details.securityOrigin ?? requestingOrigin)
   })
   createWindow()
 
