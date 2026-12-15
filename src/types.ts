@@ -47,7 +47,12 @@ export interface DatasetManifestEntry {
 export type LearningRateOption = 0.0001 | 0.001 | 0.01 | 0.1
 export type BatchSizeOption = 4 | 8 | 16 | 32
 export type AnimSpeed = 'slow' | 'normal' | 'fast'
-export type FeatureExtractorId = 'mobilenet_v1_025_224' | 'mobilenet_v1_050_224'
+export type FeatureExtractorId =
+  | 'mobilenet_v1_025_224'
+  | 'mobilenet_v1_050_224'
+  | 'efficientnet_b0_224'
+  | 'nasnet_mobile_224'
+  | 'resnet50_224'
 
 export interface Hyperparams {
   learningRate: LearningRateOption

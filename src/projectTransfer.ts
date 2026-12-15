@@ -11,6 +11,11 @@ import type {
   TrainingRun,
 } from './types'
 import { MAX_IMAGES_PER_CLASS, MAX_IMAGES_PER_PROJECT } from './types'
+import {
+  DEFAULT_FEATURE_EXTRACTOR_ID,
+  isFeatureExtractorId,
+  isTrainingRunFeatureExtractorId,
+} from './modelHub'
 
 export interface ProjectTransferData {
   format: 'image-recognition-lab-project'
@@ -20,6 +25,7 @@ export interface ProjectTransferData {
   classes: ClassDef[]
   samples: SampleImage[]
   trainPercent: number
+  featureExtractor: FeatureExtractorId
   params: Hyperparams
   runHistory: TrainingRun[]
   completedChallenges: ChallengeId[]
@@ -30,10 +36,6 @@ const CHALLENGE_IDS = [
   'class-imbalance',
   'too-many-epochs',
 ] as const satisfies readonly ChallengeId[]
-const FEATURE_EXTRACTORS = [
-  'mobilenet_v1_025_224',
-  'mobilenet_v1_050_224',
-] as const satisfies readonly FeatureExtractorId[]
 const LEARNING_RATES = [0.0001, 0.001, 0.01, 0.1] as const
 const BATCH_SIZES = [4, 8, 16, 32] as const
 const CLASS_SHAPES = ['circle', 'square', 'triangle', 'diamond', 'hexagon'] as const satisfies readonly ClassShape[]
@@ -169,7 +171,7 @@ function readRunHistory(value: unknown): TrainingRun[] | null {
   for (const item of value) {
     let featureExtractor: FeatureExtractorId | undefined
     if (isRecord(item) && item.featureExtractor !== undefined) {
-      if (!isChoice(item.featureExtractor, FEATURE_EXTRACTORS)) return null
+      if (!isTrainingRunFeatureExtractorId(item.featureExtractor)) return null
       featureExtractor = item.featureExtractor
     }
     if (
@@ -234,6 +236,15 @@ export function parseProjectTransfer(text: string): ProjectTransferData {
   ) {
     throw new Error('The project settings are invalid or unsupported.')
   }
+  const featureExtractor =
+    value.featureExtractor === undefined
+      ? DEFAULT_FEATURE_EXTRACTOR_ID
+      : isFeatureExtractorId(value.featureExtractor)
+        ? value.featureExtractor
+        : null
+  if (!featureExtractor) {
+    throw new Error('The project selects an unsupported feature extractor.')
+  }
   const runHistory = readRunHistory(value.runHistory)
   if (!runHistory) throw new Error('The project contains invalid training history.')
   if (
@@ -254,6 +265,7 @@ export function parseProjectTransfer(text: string): ProjectTransferData {
     classes,
     samples,
     trainPercent: value.trainPercent,
+    featureExtractor,
     params: value.params,
     runHistory,
     completedChallenges: value.completedChallenges,

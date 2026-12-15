@@ -1,0 +1,7 @@
+﻿Architecture and ImageNet weights: NASNetMobile, provided through Keras Applications.
+
+Original Keras-format no-top checkpoint: https://storage.googleapis.com/tensorflow/keras-applications/nasnet/NASNet-mobile-no-top.h5
+Model documentation: https://keras.io/api/applications/nasnet/
+Keras Applications license: MIT (https://github.com/keras-team/keras-applications/blob/master/LICENSE)
+
+The TensorFlow.js model.json and weight shards in this folder were converted from that checkpoint for this application.

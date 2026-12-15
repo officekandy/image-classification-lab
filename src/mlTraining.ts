@@ -4,10 +4,12 @@ import { getCachedEmbeddings } from './storage'
 import type {
   ClassDef,
   EpochMetric,
+  FeatureExtractorId,
   Hyperparams,
   ProbabilityMap,
   SampleImage,
 } from './types'
+import { DEFAULT_FEATURE_EXTRACTOR_ID } from './modelHub'
 
 interface TrainingCallbacks {
   shouldStop: () => boolean
@@ -62,6 +64,7 @@ export async function trainClassifier(
   classes: ClassDef[],
   params: Hyperparams,
   callbacks: TrainingCallbacks,
+  featureExtractorId: FeatureExtractorId = DEFAULT_FEATURE_EXTRACTOR_ID,
 ): Promise<tf.LayersModel> {
   await ensureMlBackend()
 
@@ -88,7 +91,7 @@ export async function trainClassifier(
   const rowsFor = (selectedSamples: SampleImage[], embeddings: Map<string, number[]>): TrainingRow[] =>
     selectedSamples.map((sample) => {
       const targetIndex = classIndexes.get(sample.classId)
-      const embedding = embeddings.get(embeddingCacheKey(sample))
+      const embedding = embeddings.get(embeddingCacheKey(sample, featureExtractorId))
       if (targetIndex === undefined) {
         throw new Error(`Image "${sample.filename}" belongs to an unknown class.`)
       }
@@ -99,7 +102,9 @@ export async function trainClassifier(
     })
 
   const selectedSamples = [...trainSamples, ...validationSamples]
-  const embeddings = await getCachedEmbeddings(selectedSamples.map(embeddingCacheKey))
+  const embeddings = await getCachedEmbeddings(
+    selectedSamples.map((sample) => embeddingCacheKey(sample, featureExtractorId)),
+  )
   const trainRows = rowsFor(trainSamples, embeddings)
   const validationRows = rowsFor(validationSamples, embeddings)
   const width = trainRows[0].embedding.length
@@ -217,16 +222,19 @@ export async function evaluateClassifier(
   model: tf.LayersModel,
   samples: SampleImage[],
   classes: ClassDef[],
+  featureExtractorId: FeatureExtractorId = DEFAULT_FEATURE_EXTRACTOR_ID,
 ): Promise<ProbabilityMap> {
   const testSamples = samples.filter((sample) => sample.split === 'test')
   if (testSamples.length === 0) {
     throw new Error('There are no held-out test images to evaluate.')
   }
 
-  const embeddings = await getCachedEmbeddings(testSamples.map(embeddingCacheKey))
+  const embeddings = await getCachedEmbeddings(
+    testSamples.map((sample) => embeddingCacheKey(sample, featureExtractorId)),
+  )
   const testRows = testSamples.map((sample) => {
     const targetIndex = classes.findIndex((cls) => cls.id === sample.classId)
-    const embedding = embeddings.get(embeddingCacheKey(sample))
+    const embedding = embeddings.get(embeddingCacheKey(sample, featureExtractorId))
     if (targetIndex < 0) {
       throw new Error(`Image "${sample.filename}" belongs to an unknown class.`)
     }

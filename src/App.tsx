@@ -9,9 +9,17 @@ import { publicAssetUrl } from './publicAssets'
 import {
   computeEmbeddingFromDataUrl,
   computeMissingEmbeddings,
-  FEATURE_EXTRACTOR_ID,
+  loadEmbeddingModel,
   markCachedFlags,
+  removeCachedEmbeddingModel,
 } from './embeddings'
+import {
+  DEFAULT_FEATURE_EXTRACTOR_ID,
+  getModelHubEntry,
+  isFeatureExtractorId,
+  MODEL_HUB_ENTRIES,
+} from './modelHub'
+import type { ModelAssetStatus } from './modelAssets'
 import { flagDuplicates, processImageSource } from './imageUtils'
 import {
   applySeededSplit,
@@ -21,7 +29,12 @@ import {
 } from './sampleData'
 import { evaluateClassifier, predictEmbedding, trainClassifier } from './mlTraining'
 import { parseProjectTransfer, type ProjectTransferData } from './projectTransfer'
-import { loadProjectState, saveProjectState, type PersistedProject } from './storage'
+import {
+  getCachedModelAssetIds,
+  loadProjectState,
+  saveProjectState,
+  type PersistedProject,
+} from './storage'
 import { createPyTorchCheckpoint } from './torchExport'
 import {
   CLASS_PALETTE,
@@ -67,6 +80,10 @@ export default function App() {
   const [manifest, setManifest] = useState<DatasetManifestEntry[]>([])
   const [classes, setClasses] = useState<ClassDef[]>([])
   const [trainPercent, setTrainPercent] = useState(80)
+  const [featureExtractor, setFeatureExtractor] = useState(DEFAULT_FEATURE_EXTRACTOR_ID)
+  const [modelAssetStates, setModelAssetStates] = useState<
+    Partial<Record<typeof DEFAULT_FEATURE_EXTRACTOR_ID, ModelAssetStatus>>
+  >({})
   const [samples, setSamples] = useState<SampleImage[]>([])
   const [isLoadingData, setIsLoadingData] = useState(true)
   const [dataError, setDataError] = useState<string | null>(null)
@@ -81,6 +98,7 @@ export default function App() {
   const [isTestEvaluating, setIsTestEvaluating] = useState(false)
   const [testEvaluationError, setTestEvaluationError] = useState<string | null>(null)
   const [stage, setStage] = useState<'idle' | 'preparing' | 'training' | 'done'>('idle')
+  const [isExportingModel, setIsExportingModel] = useState(false)
   const [prepProgress, setPrepProgress] = useState(0)
   const [currentEpoch, setCurrentEpoch] = useState(0)
 
@@ -98,6 +116,7 @@ export default function App() {
       classes,
       samples,
       trainPercent,
+      featureExtractor,
       params,
       runHistory,
       completedChallenges,
@@ -141,7 +160,7 @@ export default function App() {
   ) => {
     const paletteClasses = applyClassPalette(nextClasses)
     const withDups = flagDuplicates(nextSamples)
-    const withCache = await markCachedFlags(withDups)
+    const withCache = await markCachedFlags(withDups, featureExtractor)
     setDatasetTitle(nextTitle)
     setClasses(paletteClasses)
     setSamples(withCache)
@@ -152,8 +171,37 @@ export default function App() {
       classes: paletteClasses,
       samples: withCache,
       trainPercent: nextTrainPct,
+      featureExtractor,
     })
   }
+
+  useEffect(() => {
+    let active = true
+    getCachedModelAssetIds()
+      .then((cachedAssets) => {
+        if (!active) return
+        const states: Partial<Record<typeof DEFAULT_FEATURE_EXTRACTOR_ID, ModelAssetStatus>> = {}
+        for (const asset of cachedAssets) {
+          const entry = MODEL_HUB_ENTRIES.find((model) => model.id === asset.id)
+          if (entry && entry.assetVersion === asset.version) {
+            states[asset.id] = {
+              state: 'ready',
+              loadedBytes: entry.assetSizeBytes,
+              totalBytes: entry.assetSizeBytes,
+            }
+          }
+        }
+        setModelAssetStates((previous) => ({ ...states, ...previous }))
+      })
+      .catch((err: unknown) => {
+        if (active) {
+          setDataError(err instanceof Error ? err.message : 'Failed to read cached model weights')
+        }
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -170,12 +218,16 @@ export default function App() {
 
         if (saved && saved.classes.length >= 2) {
           const paletteClasses = applyClassPalette(saved.classes)
-          const withCache = await markCachedFlags(saved.samples)
+          const savedFeatureExtractor = isFeatureExtractorId(saved.featureExtractor)
+            ? saved.featureExtractor
+            : DEFAULT_FEATURE_EXTRACTOR_ID
+          const withCache = await markCachedFlags(saved.samples, savedFeatureExtractor)
           if (!active) return
           setDatasetTitle(saved.datasetTitle)
           setClasses(paletteClasses)
           setSamples(withCache)
           setTrainPercent(saved.trainPercent)
+          setFeatureExtractor(savedFeatureExtractor)
           setParams(saved.params ?? DEFAULT_PARAMS)
           setRunHistory(saved.runHistory ?? [])
           setCompletedChallenges(saved.completedChallenges ?? [])
@@ -364,9 +416,11 @@ export default function App() {
     setDataError(null)
     setEmbeddingProgress({ done: 0, total: samples.length })
     try {
-      const res = await computeMissingEmbeddings(samples, (done, total) => {
-        setEmbeddingProgress({ done, total })
-      })
+      const res = await computeMissingEmbeddings(
+        samples,
+        featureExtractor,
+        (done, total) => setEmbeddingProgress({ done, total }),
+      )
       setSamples(res.samples)
       await persistProject({ samples: res.samples })
     } catch (err) {
@@ -399,8 +453,47 @@ export default function App() {
     let runMetrics: EpochMetric[] = []
     let candidateModel: LayersModel | null = null
     try {
+      const selectedModelEntry = getModelHubEntry(featureExtractor)
+      try {
+        await loadEmbeddingModel(featureExtractor, (loadedBytes, totalBytes) => {
+          if (runId !== trainingRunIdRef.current) return
+          setModelAssetStates((previous) => ({
+            ...previous,
+            [featureExtractor]: {
+              state: 'downloading',
+              loadedBytes,
+              totalBytes,
+            },
+          }))
+        })
+      } catch (err) {
+        setModelAssetStates((previous) => ({
+          ...previous,
+          [featureExtractor]: {
+            state: 'error',
+            loadedBytes: 0,
+            totalBytes: selectedModelEntry.assetSizeBytes,
+            error: err instanceof Error ? err.message : 'Failed to load model weights',
+          },
+        }))
+        throw err
+      }
+      setModelAssetStates((previous) => ({
+        ...previous,
+        [featureExtractor]: {
+          state: 'ready',
+          loadedBytes: selectedModelEntry.assetSizeBytes,
+          totalBytes: selectedModelEntry.assetSizeBytes,
+        },
+      }))
+      if (!runActiveRef.current || runId !== trainingRunIdRef.current) {
+        if (runId === trainingRunIdRef.current) setStage(completedEpochs > 0 ? 'done' : 'idle')
+        return
+      }
+
       const prepared = await computeMissingEmbeddings(
         samples,
+        featureExtractor,
         (done, total) => {
           if (runId !== trainingRunIdRef.current) return
           setPrepProgress(total === 0 ? 100 : Math.round((done / total) * 100))
@@ -434,7 +527,7 @@ export default function App() {
           setMetrics((prev) => [...prev, metric])
           await new Promise<void>((resolve) => window.setTimeout(resolve, stepDelay))
         },
-      })
+      }, featureExtractor)
 
       if (runId !== trainingRunIdRef.current) {
         candidateModel.dispose()
@@ -450,7 +543,7 @@ export default function App() {
           params,
           metrics: runMetrics,
           stoppedEarly: completedEpochs < params.epochs,
-          featureExtractor: FEATURE_EXTRACTOR_ID,
+          featureExtractor,
         }
         const nextRunHistory = [run, ...runHistory].slice(0, 10)
         await persistProject({ samples: prepared.samples, runHistory: nextRunHistory })
@@ -514,6 +607,7 @@ export default function App() {
       const testSamples = samples.filter((sample) => sample.split === 'test')
       const prepared = await computeMissingEmbeddings(
         testSamples,
+        featureExtractor,
         () => {},
         () => !isCurrentEvaluation(),
       )
@@ -525,7 +619,7 @@ export default function App() {
       await persistProject({ samples: updatedSamples })
       if (!isCurrentEvaluation()) return
 
-      const result = await evaluateClassifier(model, updatedSamples, classes)
+      const result = await evaluateClassifier(model, updatedSamples, classes, featureExtractor)
       if (isCurrentEvaluation()) setTestProbabilities(result)
     } catch (err) {
       if (isCurrentEvaluation()) {
@@ -542,7 +636,7 @@ export default function App() {
       throw new Error('Train a model before making predictions.')
     }
 
-    const embedding = await computeEmbeddingFromDataUrl(dataUrl)
+    const embedding = await computeEmbeddingFromDataUrl(dataUrl, featureExtractor)
     if (trainedModelRef.current !== model) {
       throw new Error('The model changed while preparing this image. Try the prediction again.')
     }
@@ -555,6 +649,93 @@ export default function App() {
       await persistProject({ params: nextParams })
     } catch (err) {
       setDataError(err instanceof Error ? err.message : 'Failed to save training settings')
+    }
+
+  }
+
+  const handleFeatureExtractorChange = async (nextFeatureExtractor: typeof featureExtractor) => {
+    if (nextFeatureExtractor === featureExtractor) return
+    resetTrainingState(samples, classes)
+    setFeatureExtractor(nextFeatureExtractor)
+    try {
+      const withCache = await markCachedFlags(samples, nextFeatureExtractor)
+      setSamples(withCache)
+      await persistProject({
+        featureExtractor: nextFeatureExtractor,
+        samples: withCache,
+      })
+    } catch (err) {
+      setDataError(err instanceof Error ? err.message : 'Failed to save model selection')
+    }
+  }
+
+  const handleDownloadModel = async (id: typeof featureExtractor) => {
+    const entry = getModelHubEntry(id)
+    setModelAssetStates((previous) => ({
+      ...previous,
+      [id]: {
+        state: 'downloading',
+        loadedBytes: 0,
+        totalBytes: entry.assetSizeBytes,
+      },
+    }))
+    try {
+      await loadEmbeddingModel(id, (loadedBytes, totalBytes) => {
+        setModelAssetStates((previous) => ({
+          ...previous,
+          [id]: { state: 'downloading', loadedBytes, totalBytes },
+        }))
+      })
+      setModelAssetStates((previous) => ({
+        ...previous,
+        [id]: {
+          state: 'ready',
+          loadedBytes: entry.assetSizeBytes,
+          totalBytes: entry.assetSizeBytes,
+        },
+      }))
+    } catch (err) {
+      setModelAssetStates((previous) => ({
+        ...previous,
+        [id]: {
+          state: 'error',
+          loadedBytes: 0,
+          totalBytes: entry.assetSizeBytes,
+          error: err instanceof Error ? err.message : 'Failed to download model weights',
+        },
+      }))
+    }
+  }
+
+  const handleRemoveModel = async (id: typeof featureExtractor) => {
+    setModelAssetStates((previous) => ({
+      ...previous,
+      [id]: {
+        state: 'removing',
+        loadedBytes: previous[id]?.loadedBytes ?? 0,
+        totalBytes: previous[id]?.totalBytes ?? 0,
+      },
+    }))
+    try {
+      await removeCachedEmbeddingModel(id)
+      setModelAssetStates((previous) => ({
+        ...previous,
+        [id]: {
+          state: 'not-downloaded',
+          loadedBytes: 0,
+          totalBytes: getModelHubEntry(id).assetSizeBytes,
+        },
+      }))
+    } catch (err) {
+      setModelAssetStates((previous) => ({
+        ...previous,
+        [id]: {
+          state: 'error',
+          loadedBytes: 0,
+          totalBytes: getModelHubEntry(id).assetSizeBytes,
+          error: err instanceof Error ? err.message : 'Failed to remove cached model weights',
+        },
+      }))
     }
   }
 
@@ -580,6 +761,7 @@ export default function App() {
         classes,
         samples,
         trainPercent,
+        featureExtractor,
         params,
         runHistory,
         completedChallenges,
@@ -600,15 +782,21 @@ export default function App() {
   }
 
   const handleExportTrainedModel = async () => {
+    if (isExportingModel) return
     const model = trainedModelRef.current
     if (!model || !hasTrained) {
       setDataError('Train a model before exporting its PyTorch checkpoint.')
       return
     }
+    if (!getModelHubEntry(featureExtractor).supportsPyTorchExport) {
+      setDataError('PyTorch checkpoint export is not yet validated for this feature extractor.')
+      return
+    }
 
     setDataError(null)
+    setIsExportingModel(true)
     try {
-      const checkpoint = await createPyTorchCheckpoint(model, classes)
+      const checkpoint = await createPyTorchCheckpoint(model, classes, featureExtractor)
       const url = URL.createObjectURL(checkpoint)
       const link = document.createElement('a')
       const safeName = datasetTitle.replace(/[^a-z0-9-_]+/gi, '-').replace(/^-|-$/g, '') || 'image-lab'
@@ -620,6 +808,8 @@ export default function App() {
       window.setTimeout(() => URL.revokeObjectURL(url), 1000)
     } catch (err) {
       setDataError(err instanceof Error ? err.message : 'Failed to export PyTorch checkpoint')
+    } finally {
+      setIsExportingModel(false)
     }
   }
 
@@ -636,12 +826,16 @@ export default function App() {
         const processed = await processImageSource(sample.dataUrl)
         verifiedSamples.push({ ...sample, ...processed })
       }
-      const importedSamples = await markCachedFlags(flagDuplicates(verifiedSamples))
+      const importedSamples = await markCachedFlags(
+        flagDuplicates(verifiedSamples),
+        imported.featureExtractor,
+      )
       const paletteClasses = applyClassPalette(imported.classes)
       setDatasetTitle(imported.datasetTitle)
       setClasses(paletteClasses)
       setSamples(importedSamples)
       setTrainPercent(imported.trainPercent)
+      setFeatureExtractor(imported.featureExtractor)
       setParams(imported.params)
       setRunHistory(imported.runHistory)
       setCompletedChallenges(imported.completedChallenges)
@@ -651,6 +845,7 @@ export default function App() {
         classes: paletteClasses,
         samples: importedSamples,
         trainPercent: imported.trainPercent,
+        featureExtractor: imported.featureExtractor,
         params: imported.params,
         runHistory: imported.runHistory,
         completedChallenges: imported.completedChallenges,
@@ -757,6 +952,12 @@ export default function App() {
                 <TrainScreen
                   classes={classes}
                   samples={samples}
+                  featureExtractor={featureExtractor}
+                  onFeatureExtractorChange={handleFeatureExtractorChange}
+                  modelAssetStates={modelAssetStates}
+                  onDownloadModel={handleDownloadModel}
+                  onRemoveModel={handleRemoveModel}
+                  isExportingModel={isExportingModel}
                   params={params}
                   onParamsChange={handleParamsChange}
                   probabilities={probabilities}
@@ -767,12 +968,13 @@ export default function App() {
                   runHistory={runHistory}
                   completedChallenges={completedChallenges}
                   hasTrained={hasTrained}
+                  canExportModel={getModelHubEntry(featureExtractor).supportsPyTorchExport}
                   onExportModel={handleExportTrainedModel}
                   settingsNudge={(() => {
                     const previousRun = runHistory.find(
                       (run) =>
                         run.datasetTitle === datasetTitle &&
-                        run.featureExtractor === FEATURE_EXTRACTOR_ID,
+                        run.featureExtractor === featureExtractor,
                     )
                     if (!previousRun) return false
                     const changedSettings = [

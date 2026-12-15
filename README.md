@@ -76,18 +76,21 @@ motion is respected for map transitions.
 
 ### 2. Train
 
-- Before fitting, the app calculates any missing MobileNet embeddings and
-  caches them locally. This is Stage 1; progress is shown.
+- Before fitting, the app calculates missing embeddings for the selected
+  feature extractor and caches them locally. This is Stage 1; progress is
+  shown.
 - Stage 2 trains a small classifier and updates training/validation loss,
   accuracy, and the Sorting map after each epoch.
 - Adjust learning rate, epochs, batch size, and animation speed. Settings are
   locked during a run. Training can be stopped or reset.
 - Compare saved training-run summaries and validation curves. A nudge appears
   when several settings changed since the previous run.
+- Choose between bundled MobileNet V1 α=0.5 and EfficientNet-B0 in the Model
+  Hub. The selected extractor is saved with the project and run history.
 - Three guided challenges explore background bias, class imbalance, and
   overtraining with too many epochs.
-- Export the trained model as a PyTorch `.pt` checkpoint after a successful
-  run.
+- Export a MobileNet V1 run as a PyTorch `.pt` checkpoint after a successful
+  run. PyTorch export is not currently supported for EfficientNet-B0.
 
 **Training settings**
 
@@ -129,10 +132,11 @@ after the student requests it.
 The app uses transfer learning:
 
 1. **Preprocess the image.** A square center crop is resized to 224 × 224 RGB
-   pixels. Pixel values are normalized as `pixel / 127.5 - 1`.
-2. **Extract features.** A locally bundled, ImageNet-pretrained MobileNet V1
-   with alpha 0.5 processes the image. Its weights are frozen. The
-   `global_average_pooling2d_1` layer produces a 512-value embedding.
+   pixels. MobileNet V1 uses `pixel / 127.5 - 1`; EfficientNet-B0 uses
+   ImageNet channel means and standard deviations.
+2. **Extract features.** A frozen, locally bundled ImageNet-pretrained model
+   processes each image. Choose MobileNet V1 α=0.5 (512-value embeddings) or
+   EfficientNet-B0 (1,280-value embeddings) in the Model Hub.
 3. **Fit the classifier head.** TensorFlow.js trains two dense layers on the
    cached embeddings: `Dense(32, ReLU)` followed by a class-sized `Dense`
    layer with softmax.
@@ -143,9 +147,9 @@ The app uses transfer learning:
    training. The held-out test set is evaluated separately after training.
 
 TensorFlow.js tries the WebGL backend first and falls back to CPU when WebGL is
-unavailable. The model weights are served from the bundled
-`public/mobilenet_v1_050_224/` directory; the app does not download the model
-from a CDN at runtime.
+unavailable. The model graphs and weights are served from `public/`; neither
+model is downloaded from a CDN at runtime. EfficientNet-B0 is larger and may
+take longer to prepare, particularly when the CPU backend is active.
 
 ### Sorting map interpretation
 
@@ -169,14 +173,16 @@ understands an image.
 - Electron builds use the app's local Chromium storage on that computer.
   Browser data and desktop-app data are separate.
 - The current project state includes the dataset, split, settings, run
-  summaries, and challenge progress. The trained TensorFlow.js classifier
-  itself is held in memory and is not persisted; after restarting or
-  importing a project, train again before evaluating or predicting.
+  summaries, selected feature extractor, and challenge progress. The trained
+  TensorFlow.js classifier itself is held in memory and is not persisted; after
+  restarting or importing a project, train again before evaluating or
+  predicting.
 - Embeddings are stored separately in IndexedDB and are not included in the
   project JSON export. They can be recomputed from the image data.
 - The project JSON includes the resized image data, class definitions, split,
-  training settings, up to 10 run summaries, and completed challenges. It does
-  not include trained model weights.
+  selected feature extractor, training settings, up to 10 run summaries, and
+  completed challenges. Older project files without a model selection default
+  to MobileNet V1 α=0.5. Project files do not include trained model weights.
 - Webcam frames are never saved. Uploaded sample images and imported/exported
   project files remain on the device unless the user chooses to share them.
 - Import validates the file format and limits, including a 100 MB file-size
@@ -194,27 +200,33 @@ understands an image.
 │   │   ├── fruits/                 Bundled sample fruit images
 │   │   ├── vehicles/               Bundled sample vehicle images
 │   │   └── manifest.json           Dataset names, images, licences, and sources
-│   └── mobilenet_v1_050_224/
-│       ├── model.json              TensorFlow.js model graph
-│       ├── group*-shard1of1        Locally bundled model weight shards
-│       ├── LICENSE                 MobileNet model licence
-│       └── README.txt              Model source and feature-layer notes
+│   ├── mobilenet_v1_050_224/
+│   │   ├── model.json              TensorFlow.js model graph
+│   │   ├── group*-shard1of1        Locally bundled model weight shards
+│   │   ├── LICENSE                 MobileNet model licence
+│   │   └── README.txt              Model source and feature-layer notes
+│   └── efficientnet_b0_224/
+│       ├── model.json              Converted TensorFlow.js model graph
+│       ├── group1-shard1of4.bin    Locally bundled EfficientNet weights
+│       └── README.txt              Source, conversion, and attribution
 ├── src/
 │   ├── components/
 │   │   ├── CheckScreen.tsx         Test evaluation and error inspection
 │   │   ├── ClassBadge.tsx          Accessible class shape/name markers
 │   │   ├── CollectScreen.tsx       Dataset, upload, sort, and split UI
 │   │   ├── LearningNotes.tsx       General ML/DL learning library
+│   │   ├── ModelHub.tsx            Pretrained feature-extractor choices
 │   │   ├── SortingMap.tsx           Confidence-based thumbnail map
 │   │   ├── TrainScreen.tsx         Training controls, charts, and challenges
 │   │   └── TryScreen.tsx            Image upload and webcam inference UI
 │   ├── App.tsx                     App state, workflow, and event handlers
 │   ├── benchmark.ts                100-image, 20-epoch feasibility benchmark
-│   ├── embeddings.ts               MobileNet loading and embedding cache flow
+│   ├── embeddings.ts               Model loading and model-aware embedding cache
 │   ├── imageUtils.ts               Image crop/resize and duplicate hash helpers
 │   ├── index.css                   App theme, layout, and responsive styles
 │   ├── main.tsx                    React entry point and local font imports
 │   ├── mlTraining.ts               TensorFlow.js train/evaluate/predict logic
+│   ├── modelHub.ts                 Model metadata and extractor definitions
 │   ├── projectTransfer.ts          Project JSON parsing and validation
 │   ├── publicAssets.ts             Base-aware URLs for bundled assets
 │   ├── sampleData.ts               Starter dataset loading and seeded splitting
@@ -243,9 +255,13 @@ understands an image.
   compares hashes, and flags near-duplicates.
 - **`sampleData.ts`** reads the local dataset manifest, loads starter images,
   and assigns each class a deterministic train/validation/test split.
-- **`embeddings.ts`** selects the WebGL/CPU TensorFlow.js backend, loads the
-  local MobileNet graph, extracts 512-value vectors, and caches missing
-  embeddings.
+- **`modelHub.ts` and `components/ModelHub.tsx`** define and display the
+  available frozen feature extractors, architecture notes, preprocessing, and
+  model attribution links.
+- **`embeddings.ts`** selects the WebGL/CPU TensorFlow.js backend, applies the
+  selected model's preprocessing, extracts features, and caches them under a
+  model-specific key so embeddings from different architectures are never
+  mixed.
 - **`mlTraining.ts`** validates the training rows, builds and fits the dense
   head, reports epoch probabilities and metrics, evaluates test embeddings,
   and predicts a new embedding.
@@ -274,7 +290,8 @@ understands an image.
 - Electron and Electron Builder for the Windows desktop package
 - Bricolage Grotesque and Atkinson Hyperlegible fonts, loaded locally through
   Fontsource packages
-- MobileNet V1 alpha 0.5 model graph and weights, bundled under `public/`
+- MobileNet V1 alpha 0.5 and EfficientNet-B0 model graphs and weights, bundled
+  under `public/`
 - Three starter image datasets, bundled under `public/datasets/`
 
 The Electron renderer uses context isolation, sandboxing, and disabled Node
@@ -404,8 +421,8 @@ is provided by the Electron package.
 
 Use **Collect → More dataset tools → Export project** to download a
 `*.image-lab.json` file. It contains the dataset images, classes, split,
-hyperparameters, run summaries, and challenge progress. On the other device,
-open **Import project** and choose the JSON file.
+selected feature extractor, hyperparameters, run summaries, and challenge
+progress. On the other device, open **Import project** and choose the JSON file.
 
 Project import intentionally does not restore a trained classifier model or
 the embedding cache. Train the imported project again before using Check or
@@ -442,6 +459,9 @@ The model accepts RGB image tensors in NCHW layout with pixel values in
 the exported checkpoint; it is not needed to use the app or create the
 checkpoint.
 
+The Model Hub currently disables this export for EfficientNet-B0 because the
+Python checkpoint loader only supports the MobileNet architecture.
+
 ## Image and dataset attribution
 
 Starter image files are openly licensed sources from Wikimedia Commons. The
@@ -462,6 +482,9 @@ separate source and license record. Starter dataset totals are:
 The bundled MobileNet V1 alpha 0.5 model is distributed under Apache License
 2.0; see [`public/mobilenet_v1_050_224/LICENSE`](public/mobilenet_v1_050_224/LICENSE)
 and [`public/mobilenet_v1_050_224/README.txt`](public/mobilenet_v1_050_224/README.txt).
+EfficientNet-B0 model source, preprocessing, conversion notes, and upstream
+license reference are documented in
+[`public/efficientnet_b0_224/README.txt`](public/efficientnet_b0_224/README.txt).
 The application dependencies retain their respective package licenses.
 
 ## Troubleshooting

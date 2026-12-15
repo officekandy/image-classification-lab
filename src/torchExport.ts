@@ -1,6 +1,7 @@
 import type { LayersModel, Tensor } from '@tensorflow/tfjs'
 import { loadEmbeddingModel } from './embeddings'
-import type { ClassDef } from './types'
+import { getModelHubEntry } from './modelHub'
+import type { ClassDef, FeatureExtractorId } from './types'
 
 interface TorchTensor {
   name: string
@@ -232,7 +233,16 @@ async function tensorValues(tensor: Tensor): Promise<Float32Array> {
   return Float32Array.from(data)
 }
 
-async function exportBackbone(model: LayersModel): Promise<TorchTensor[]> {
+async function tensorValuesInBatches(tensors: Tensor[]): Promise<Float32Array[]> {
+  const values: Float32Array[] = []
+  for (let offset = 0; offset < tensors.length; offset += 64) {
+    const batch = tensors.slice(offset, offset + 64)
+    values.push(...await Promise.all(batch.map(tensorValues)))
+  }
+  return values
+}
+
+async function exportMobileNetBackbone(model: LayersModel): Promise<TorchTensor[]> {
   const result: TorchTensor[] = []
   for (const layer of model.layers) {
     const layerType = layer.getClassName()
@@ -281,7 +291,128 @@ async function exportBackbone(model: LayersModel): Promise<TorchTensor[]> {
   return result
 }
 
-async function exportClassifier(model: LayersModel, classes: ClassDef[]): Promise<TorchTensor[]> {
+async function exportKerasBackbone(model: LayersModel): Promise<TorchTensor[]> {
+  const result: TorchTensor[] = []
+  const weightedLayers = model.layers
+    .map((layer) => ({
+      layer,
+      type: layer.getClassName(),
+      weights: layer.getWeights(),
+      config: layer.getConfig() as Record<string, unknown>,
+    }))
+    .filter((layer) => layer.weights.length > 0)
+  const allWeights = weightedLayers.flatMap((layer) => layer.weights)
+  const allValues = await tensorValuesInBatches(allWeights)
+  let valueIndex = 0
+
+  for (const { layer, type, weights, config } of weightedLayers) {
+    const values = allValues.slice(valueIndex, valueIndex + weights.length)
+    valueIndex += weights.length
+    const prefix = `backbone.layers.${layer.name}`
+
+    if (type === 'Conv2D') {
+      if (weights.length < 1 || weights.length > 2) {
+        throw new Error(`Unexpected Conv2D weights for ${layer.name}.`)
+      }
+      const kernel = weights[0]
+      const [height, width, inputChannels, outputChannels] = kernel.shape
+      const tensor = transposeTensor(
+        kernel,
+        values[0],
+        [3, 2, 0, 1],
+        [outputChannels, inputChannels, height, width],
+      )
+      tensor.name = `${prefix}.conv.weight`
+      result.push(tensor)
+      if (weights[1]) {
+        result.push({
+          name: `${prefix}.conv.bias`,
+          shape: weights[1].shape,
+          values: values[1],
+        })
+      }
+    } else if (type === 'DepthwiseConv2D') {
+      if (weights.length < 1 || weights.length > 2) {
+        throw new Error(`Unexpected DepthwiseConv2D weights for ${layer.name}.`)
+      }
+      const kernel = weights[0]
+      const [height, width, inputChannels, multiplier] = kernel.shape
+      const tensor = transposeTensor(
+        kernel,
+        values[0],
+        [2, 3, 0, 1],
+        [inputChannels, multiplier, height, width],
+      )
+      tensor.shape = [inputChannels * multiplier, 1, height, width]
+      tensor.name = `${prefix}.conv.weight`
+      result.push(tensor)
+      if (weights[1]) {
+        result.push({
+          name: `${prefix}.conv.bias`,
+          shape: weights[1].shape,
+          values: values[1],
+        })
+      }
+    } else if (type === 'SeparableConv2D') {
+      if (weights.length < 2 || weights.length > 3) {
+        throw new Error(`Unexpected SeparableConv2D weights for ${layer.name}.`)
+      }
+      const depthwise = weights[0]
+      const [height, width, inputChannels, multiplier] = depthwise.shape
+      const depthwiseTensor = transposeTensor(
+        depthwise,
+        values[0],
+        [2, 3, 0, 1],
+        [inputChannels, multiplier, height, width],
+      )
+      depthwiseTensor.shape = [inputChannels * multiplier, 1, height, width]
+      depthwiseTensor.name = `${prefix}.depthwise.weight`
+      result.push(depthwiseTensor)
+
+      const pointwise = weights[1]
+      const [pointHeight, pointWidth, pointInputs, pointOutputs] = pointwise.shape
+      const pointwiseTensor = transposeTensor(
+        pointwise,
+        values[1],
+        [3, 2, 0, 1],
+        [pointOutputs, pointInputs, pointHeight, pointWidth],
+      )
+      pointwiseTensor.name = `${prefix}.pointwise.weight`
+      result.push(pointwiseTensor)
+      if (weights[2]) {
+        result.push({
+          name: `${prefix}.pointwise.bias`,
+          shape: weights[2].shape,
+          values: values[2],
+        })
+      }
+    } else if (type === 'BatchNormalization') {
+      const suffixes: string[] = []
+      if (config.scale !== false) suffixes.push('weight')
+      if (config.center !== false) suffixes.push('bias')
+      suffixes.push('running_mean', 'running_var')
+      if (weights.length !== suffixes.length) {
+        throw new Error(`Unexpected BatchNormalization weights for ${layer.name}.`)
+      }
+      for (let index = 0; index < weights.length; index++) {
+        result.push({
+          name: `${prefix}.${suffixes[index]}`,
+          shape: weights[index].shape,
+          values: values[index],
+        })
+      }
+    } else {
+      throw new Error(`PyTorch export does not support weighted ${type} layer "${layer.name}".`)
+    }
+  }
+  return result
+}
+
+async function exportClassifier(
+  model: LayersModel,
+  classes: ClassDef[],
+  embeddingSize: number,
+): Promise<TorchTensor[]> {
   const denseLayers = model.layers.filter((layer) => layer.getClassName() === 'Dense')
   if (denseLayers.length !== 2) {
     throw new Error('The trained classifier does not have the expected two dense layers.')
@@ -310,10 +441,10 @@ async function exportClassifier(model: LayersModel, classes: ClassDef[]): Promis
     })
   }
 
-  if (denseLayers[0].getWeights()[0].shape[0] !== 512 ||
+  if (denseLayers[0].getWeights()[0].shape[0] !== embeddingSize ||
       denseLayers[0].getWeights()[0].shape[1] !== 32 ||
       denseLayers[1].getWeights()[0].shape[1] !== classes.length) {
-    throw new Error('The trained classifier shape does not match the MobileNet v1 alpha 0.5 backbone.')
+    throw new Error('The trained classifier shape does not match the selected feature extractor.')
   }
   return result
 }
@@ -321,6 +452,9 @@ async function exportClassifier(model: LayersModel, classes: ClassDef[]): Promis
 function serializeCheckpoint(
   tensors: TorchTensor[],
   classNames: string[],
+  featureExtractorId: FeatureExtractorId,
+  embeddingSize: number,
+  modelTopologyJson?: string,
 ): Uint8Array {
   const storages: Array<{ key: string; data: Uint8Array }> = []
   const stateEntries: Array<[string, Uint8Array]> = []
@@ -333,17 +467,28 @@ function serializeCheckpoint(
   const metadataEntries: Array<[string, Uint8Array]> = [
     ['format', pickleString('image-classification-lab-pytorch')],
     ['version', pickleInt(1)],
-    ['architecture', pickleString('mobilenet_v1_050_224_dense32')],
-    ['feature_extractor', pickleString('mobilenet_v1_050_224')],
+    [
+      'architecture',
+      pickleString(
+        featureExtractorId === 'mobilenet_v1_050_224'
+          ? 'mobilenet_v1_050_224_dense32'
+          : 'keras_layers_dense32',
+      ),
+    ],
+    ['feature_extractor', pickleString(featureExtractorId)],
     ['class_names', concatenate([
       new Uint8Array([0x5d, 0x28]),
       ...classNames.map(pickleString),
       new Uint8Array([0x65]),
     ])],
     ['image_size', pickleInt(224)],
-    ['normalization', pickleString('RGB pixels / 127.5 - 1')],
+    ['embedding_size', pickleInt(embeddingSize)],
+    ['normalization', pickleString(getModelHubEntry(featureExtractorId).preprocessing)],
     ['model_state_dict', pickleOrderedDict(stateEntries)],
   ]
+  if (modelTopologyJson) {
+    metadataEntries.push(['backbone_topology_json', pickleString(modelTopologyJson)])
+  }
   const dataPickle = concatenate([
     new Uint8Array([0x80, 0x02, 0x7d, 0x28]),
     ...metadataEntries.flatMap(([key, value]) => [pickleString(key), value]),
@@ -366,18 +511,32 @@ function serializeCheckpoint(
 export async function createPyTorchCheckpoint(
   trainedHead: LayersModel,
   classes: ClassDef[],
+  featureExtractorId: FeatureExtractorId,
 ): Promise<Blob> {
   if (classes.length < 2 || classes.length > 5) {
     throw new Error('The trained model must have between 2 and 5 classes.')
   }
-  const backbone = await loadEmbeddingModel()
+  const entry = getModelHubEntry(featureExtractorId)
+  const backbone = await loadEmbeddingModel(featureExtractorId)
+  const isMobileNet = featureExtractorId === 'mobilenet_v1_050_224'
+  const modelTopologyJson = isMobileNet
+    ? undefined
+    : JSON.stringify(backbone.toJSON(undefined, false))
   const tensors = [
-    ...(await exportBackbone(backbone)),
-    ...(await exportClassifier(trainedHead, classes)),
+    ...(isMobileNet
+      ? await exportMobileNetBackbone(backbone)
+      : await exportKerasBackbone(backbone)),
+    ...(await exportClassifier(trainedHead, classes, entry.embeddingSize)),
   ]
   if (tensors.length === 0) throw new Error('No trained model weights were available to export.')
 
-  const archive = serializeCheckpoint(tensors, classes.map((cls) => cls.name))
+  const archive = serializeCheckpoint(
+    tensors,
+    classes.map((cls) => cls.name),
+    featureExtractorId,
+    entry.embeddingSize,
+    modelTopologyJson,
+  )
   const blobBuffer = new ArrayBuffer(archive.byteLength)
   new Uint8Array(blobBuffer).set(archive)
   return new Blob([blobBuffer], { type: 'application/vnd.pytorch.pytorch' })

@@ -15,12 +15,16 @@ import type {
   ChallengeId,
   ClassDef,
   EpochMetric,
+  FeatureExtractorId,
   Hyperparams,
   LearningRateOption,
   ProbabilityMap,
   SampleImage,
   TrainingRun,
 } from '../types'
+import { getFeatureExtractorLabel } from '../modelHub'
+import type { ModelAssetStatus } from '../modelAssets'
+import { ModelHub } from './ModelHub'
 import { SortingMap } from './SortingMap'
 
 const LR_OPTIONS: LearningRateOption[] = [0.0001, 0.001, 0.01, 0.1]
@@ -105,19 +109,18 @@ function batchEffect(batchSize: BatchSizeOption): string {
   }
 }
 
-function getFeatureExtractorId(run: TrainingRun): string {
+function getTrainingRunFeatureExtractorId(run: TrainingRun): FeatureExtractorId {
   return run.featureExtractor ?? 'mobilenet_v1_025_224'
-}
-
-function getFeatureExtractorLabel(run: TrainingRun): string {
-  return getFeatureExtractorId(run) === 'mobilenet_v1_050_224'
-    ? 'MobileNet v1 · 0.5'
-    : 'MobileNet v1 · 0.25'
 }
 
 interface TrainScreenProps {
   classes: ClassDef[]
   samples: SampleImage[]
+  featureExtractor: FeatureExtractorId
+  onFeatureExtractorChange: (id: FeatureExtractorId) => void
+  modelAssetStates: Partial<Record<FeatureExtractorId, ModelAssetStatus>>
+  onDownloadModel: (id: FeatureExtractorId) => void
+  onRemoveModel: (id: FeatureExtractorId) => void
   params: Hyperparams
   onParamsChange: (next: Hyperparams) => void
   probabilities: ProbabilityMap
@@ -128,7 +131,9 @@ interface TrainScreenProps {
   runHistory: TrainingRun[]
   completedChallenges: ChallengeId[]
   hasTrained: boolean
+  canExportModel: boolean
   onExportModel: () => void
+  isExportingModel: boolean
   settingsNudge: boolean
   onStart: () => void
   onStop: () => void
@@ -142,6 +147,11 @@ interface TrainScreenProps {
 export function TrainScreen({
   classes,
   samples,
+  featureExtractor,
+  onFeatureExtractorChange,
+  modelAssetStates,
+  onDownloadModel,
+  onRemoveModel,
   params,
   onParamsChange,
   probabilities,
@@ -152,7 +162,9 @@ export function TrainScreen({
   runHistory,
   completedChallenges,
   hasTrained,
+  canExportModel,
   onExportModel,
+  isExportingModel,
   settingsNudge,
   onStart,
   onStop,
@@ -200,9 +212,14 @@ export function TrainScreen({
         </div>
 
         <div className="bar-actions">
-          {hasTrained && !isRunning && (
-            <button type="button" className="secondary-btn" onClick={onExportModel}>
-              Export PyTorch (.pt)
+          {hasTrained && canExportModel && !isRunning && (
+            <button
+              type="button"
+              className="secondary-btn"
+              disabled={isExportingModel}
+              onClick={onExportModel}
+            >
+              {isExportingModel ? 'Preparing PyTorch checkpoint…' : 'Export PyTorch (.pt)'}
             </button>
           )}
           {metrics.length > 0 && !isRunning && (
@@ -211,7 +228,12 @@ export function TrainScreen({
             </button>
           )}
           {!isRunning ? (
-            <button type="button" className="primary-btn" onClick={onStart}>
+            <button
+              type="button"
+              className="primary-btn"
+              disabled={isExportingModel}
+              onClick={onStart}
+            >
               {metrics.length > 0 ? 'Train again' : 'Start training'}
             </button>
           ) : (
@@ -227,6 +249,15 @@ export function TrainScreen({
           Several settings differ from your last run. Change one at a time to see what caused the results to move.
         </div>
       )}
+
+      <ModelHub
+        selectedId={featureExtractor}
+        disabled={isRunning || isExportingModel}
+        assetStates={modelAssetStates}
+        onSelect={onFeatureExtractorChange}
+        onDownload={onDownloadModel}
+        onRemove={onRemoveModel}
+      />
 
       <div className="train-main-grid">
         <SortingMap
@@ -258,7 +289,7 @@ export function TrainScreen({
               max={LR_OPTIONS.length - 1}
               step={1}
               value={lrIndex >= 0 ? lrIndex : 1}
-              disabled={isRunning}
+              disabled={isRunning || isExportingModel}
               onChange={(e) =>
                 onParamsChange({
                   ...params,
@@ -286,7 +317,7 @@ export function TrainScreen({
               max={100}
               step={5}
               value={params.epochs}
-              disabled={isRunning}
+              disabled={isRunning || isExportingModel}
               onChange={(e) =>
                 onParamsChange({
                   ...params,
@@ -314,7 +345,7 @@ export function TrainScreen({
               max={BATCH_OPTIONS.length - 1}
               step={1}
               value={batchIndex >= 0 ? batchIndex : 2}
-              disabled={isRunning}
+              disabled={isRunning || isExportingModel}
               onChange={(e) =>
                 onParamsChange({
                   ...params,
@@ -337,7 +368,7 @@ export function TrainScreen({
             <select
               id="speed-select"
               value={params.animSpeed}
-              disabled={isRunning}
+              disabled={isRunning || isExportingModel}
               onChange={(e) =>
                 onParamsChange({
                   ...params,
@@ -377,7 +408,7 @@ export function TrainScreen({
             <button
               type="button"
               className="secondary-btn"
-              disabled={isRunning || (currentEpoch === 0 && metrics.length === 0)}
+              disabled={isRunning || isExportingModel || (currentEpoch === 0 && metrics.length === 0)}
               onClick={onReset}
             >
               Reset
@@ -468,10 +499,10 @@ export function TrainScreen({
                 return (
                   <div key={run.id}>
                     <strong>{run.datasetTitle}</strong>
+                    <span className="compare-run-model">{getFeatureExtractorLabel(run.featureExtractor)}</span>
                     <span>
                       {run.params.epochs} epochs · learning rate {run.params.learningRate} · batch {run.params.batchSize}
                     </span>
-                    <span>Feature extractor: {getFeatureExtractorLabel(run)}</span>
                     <span>
                       Final validation accuracy: {lastMetric?.valAcc.toFixed(1) ?? '—'}%
                       {run.stoppedEarly ? ' · stopped early' : ''}
@@ -482,7 +513,8 @@ export function TrainScreen({
             </div>
             {firstRun &&
               secondRun &&
-              getFeatureExtractorId(firstRun) !== getFeatureExtractorId(secondRun) && (
+              getTrainingRunFeatureExtractorId(firstRun) !==
+                getTrainingRunFeatureExtractorId(secondRun) && (
                 <div className="notice info" role="note">
                   These runs use different feature extractors, so the model change also affects the comparison.
                 </div>

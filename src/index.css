@@ -471,6 +471,154 @@ select {
 }
 
 /* Train screen & Sorting map */
+.model-hub-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.model-hub-heading,
+.model-hub-card-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.model-hub-heading h2 {
+  margin-bottom: 4px;
+}
+
+.model-hub-offline {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.model-hub-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.model-hub-option {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.model-hub-option.selected {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.model-hub-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.model-hub-card-title {
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.model-hub-card-title input {
+  accent-color: var(--primary);
+}
+
+.model-hub-card-title label {
+  cursor: pointer;
+}
+
+.model-hub-card-title > span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.model-hub-summary,
+.model-hub-detail,
+.model-hub-export-note {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.model-hub-summary {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.model-hub-detail {
+  color: var(--muted);
+}
+
+.model-hub-detail strong {
+  color: var(--text);
+}
+
+.model-hub-sources {
+  display: flex;
+  gap: 12px;
+  margin-top: 2px;
+  font-size: 0.82rem;
+}
+
+.model-hub-export-note {
+  color: var(--muted);
+}
+
+.model-asset-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.model-asset-ready {
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.model-asset-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.model-asset-progress progress {
+  flex: 1;
+  min-width: 80px;
+}
+
+.model-asset-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 700px) {
+  .model-hub-options {
+    grid-template-columns: 1fr;
+  }
+
+  .model-hub-heading {
+    flex-direction: column;
+  }
+}
+
 .train-main-grid {
   display: grid;
   grid-template-columns: minmax(0, 2.2fr) minmax(270px, 1fr);
@@ -660,6 +808,12 @@ select {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.compare-run-model {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 .slider-group {
