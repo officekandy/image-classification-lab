@@ -1,5 +1,7 @@
 # Image Classification Lab
 
+**Current release:** 0.1.2
+
 An interactive image-classification lab for students. Build a labelled image
 dataset, train a small classifier on top of a pretrained vision model, and
 inspect where it succeeds or gets confused.
@@ -85,12 +87,16 @@ motion is respected for map transitions.
   locked during a run. Training can be stopped or reset.
 - Compare saved training-run summaries and validation curves. A nudge appears
   when several settings changed since the previous run.
-- Choose between bundled MobileNet V1 α=0.5 and EfficientNet-B0 in the Model
-  Hub. The selected extractor is saved with the project and run history.
+- Choose among four bundled feature extractors in the Model Hub: MobileNet V1
+  α=0.5, EfficientNet-B0, NASNetMobile, and ResNet50. The selected extractor
+  is saved with the project and run history.
+- Download/cache each model's bundled weights in the browser or remove cached
+  model assets from the Model Hub. The desktop installer already includes all
+  four models for offline use.
 - Three guided challenges explore background bias, class imbalance, and
   overtraining with too many epochs.
-- Export a MobileNet V1 run as a PyTorch `.pt` checkpoint after a successful
-  run. PyTorch export is not currently supported for EfficientNet-B0.
+- Export a successful run as a PyTorch-compatible `.pt` checkpoint for any of
+  the four supported feature extractors.
 
 **Training settings**
 
@@ -132,11 +138,11 @@ after the student requests it.
 The app uses transfer learning:
 
 1. **Preprocess the image.** A square center crop is resized to 224 × 224 RGB
-   pixels. MobileNet V1 uses `pixel / 127.5 - 1`; EfficientNet-B0 uses
-   ImageNet channel means and standard deviations.
+   pixels. Each extractor uses its own published preprocessing convention.
 2. **Extract features.** A frozen, locally bundled ImageNet-pretrained model
-   processes each image. Choose MobileNet V1 α=0.5 (512-value embeddings) or
-   EfficientNet-B0 (1,280-value embeddings) in the Model Hub.
+   processes each image. Choose MobileNet V1 α=0.5 (512 values),
+   EfficientNet-B0 (1,280 values), NASNetMobile (1,056 values), or ResNet50
+   (2,048 values) in the Model Hub.
 3. **Fit the classifier head.** TensorFlow.js trains two dense layers on the
    cached embeddings: `Dense(32, ReLU)` followed by a class-sized `Dense`
    layer with softmax.
@@ -147,9 +153,10 @@ The app uses transfer learning:
    training. The held-out test set is evaluated separately after training.
 
 TensorFlow.js tries the WebGL backend first and falls back to CPU when WebGL is
-unavailable. The model graphs and weights are served from `public/`; neither
-model is downloaded from a CDN at runtime. EfficientNet-B0 is larger and may
-take longer to prepare, particularly when the CPU backend is active.
+unavailable. The model graphs and weights are served from `public/`; no model
+is downloaded from a CDN at runtime. The Model Hub cache stores copies of the
+bundled assets in IndexedDB. ResNet50 is substantially larger and may take
+longer to prepare, particularly when the CPU backend is active.
 
 ### Sorting map interpretation
 
@@ -209,6 +216,14 @@ understands an image.
 │       ├── model.json              Converted TensorFlow.js model graph
 │       ├── group1-shard1of4.bin    Locally bundled EfficientNet weights
 │       └── README.txt              Source, conversion, and attribution
+│   ├── nasnet_mobile_224/
+│   │   ├── model.json              Converted TensorFlow.js model graph
+│   │   ├── group1-shard1of5.bin    Locally bundled NASNetMobile weights
+│   │   └── ATTRIBUTION.txt         Source and attribution
+│   └── resnet50_224/
+│       ├── model.json              Converted TensorFlow.js model graph
+│       ├── group1-shard1of23.bin   Locally bundled ResNet50 weights
+│       └── ATTRIBUTION.txt         Source and attribution
 ├── src/
 │   ├── components/
 │   │   ├── CheckScreen.tsx         Test evaluation and error inspection
@@ -226,6 +241,7 @@ understands an image.
 │   ├── index.css                   App theme, layout, and responsive styles
 │   ├── main.tsx                    React entry point and local font imports
 │   ├── mlTraining.ts               TensorFlow.js train/evaluate/predict logic
+│   ├── modelAssets.ts              Model asset download, cache, and removal
 │   ├── modelHub.ts                 Model metadata and extractor definitions
 │   ├── projectTransfer.ts          Project JSON parsing and validation
 │   ├── publicAssets.ts             Base-aware URLs for bundled assets
@@ -236,6 +252,8 @@ understands an image.
 │   └── vite-env.d.ts               Vite client type definitions
 ├── tools/
 │   └── pytorch_image_classifier.py Python model definition and checkpoint loader
+├── app_icon.png                    Source artwork for the Windows app icon
+├── app_icon.ico                    Multi-size Windows application/icon file
 ├── design_info.md                  Design brief and implementation notes
 ├── index.html                      Vite HTML entry
 ├── package.json                    Scripts, dependencies, and Electron Builder config
@@ -257,7 +275,8 @@ understands an image.
   and assigns each class a deterministic train/validation/test split.
 - **`modelHub.ts` and `components/ModelHub.tsx`** define and display the
   available frozen feature extractors, architecture notes, preprocessing, and
-  model attribution links.
+  model attribution links. **`modelAssets.ts`** caches the selected bundled
+  model assets in IndexedDB and reports download/removal status.
 - **`embeddings.ts`** selects the WebGL/CPU TensorFlow.js backend, applies the
   selected model's preprocessing, extracts features, and caches them under a
   model-specific key so embeddings from different architectures are never
@@ -290,14 +309,15 @@ understands an image.
 - Electron and Electron Builder for the Windows desktop package
 - Bricolage Grotesque and Atkinson Hyperlegible fonts, loaded locally through
   Fontsource packages
-- MobileNet V1 alpha 0.5 and EfficientNet-B0 model graphs and weights, bundled
-  under `public/`
+- MobileNet V1 alpha 0.5, EfficientNet-B0, NASNetMobile, and ResNet50 model
+  graphs and weights, bundled under `public/`
 - Three starter image datasets, bundled under `public/datasets/`
 
 The Electron renderer uses context isolation, sandboxing, and disabled Node
 integration. Its local content is served through a secure custom `app://`
-protocol. External HTTP(S) links open in the system browser; webcam permission
-is requested only for the app window.
+protocol. External HTTP(S) links open in the system browser. Electron explicitly
+allows camera access only for the app's `app://bundle` origin and denies audio
+capture.
 
 ## Run in a browser
 
@@ -348,8 +368,8 @@ There is no dedicated test or lint script configured in `package.json`.
 
 The desktop wrapper is optional; the same React application can still be run
 as a web app. Electron packages its own Chromium window around the static Vite
-build. The Windows package includes the application, TensorFlow.js, MobileNet
-weights, bundled datasets, and locally bundled fonts.
+build. The Windows package includes the application, TensorFlow.js, all four model
+weight sets, bundled datasets, locally bundled fonts, and the custom app icon.
 
 ### Build on Windows
 
@@ -364,7 +384,7 @@ The command runs the TypeScript/Vite production build and then Electron
 Builder. The installer is written to:
 
 ```text
-release/Image Classification Lab Setup 0.1.0.exe
+release/Image Classification Lab Setup 0.1.2.exe
 ```
 
 Share that `.exe` with Windows users. They do not need Node.js, npm, Git,
@@ -432,8 +452,12 @@ and sample-count validation.
 ### PyTorch `.pt` checkpoint
 
 After training, choose **Export PyTorch (.pt)** on the Train screen. The
-checkpoint includes the full MobileNet V1 alpha 0.5 backbone, trained
-classifier weights, class names, and preprocessing metadata.
+checkpoint includes the selected pretrained backbone, trained classifier
+weights, class names, feature-extractor graph metadata, and preprocessing
+metadata. TensorFlow.js trains the classifier in the browser; the exporter
+converts the resulting tensors and architecture into a PyTorch-compatible
+checkpoint. It does not export a TensorFlow SavedModel or a native TensorFlow
+file.
 
 The Python loader requires PyTorch. From the repository, a minimal usage
 example is:
@@ -459,8 +483,9 @@ The model accepts RGB image tensors in NCHW layout with pixel values in
 the exported checkpoint; it is not needed to use the app or create the
 checkpoint.
 
-The Model Hub currently disables this export for EfficientNet-B0 because the
-Python checkpoint loader only supports the MobileNet architecture.
+The Python helper supports MobileNet V1 α=0.5, EfficientNet-B0, NASNetMobile,
+and ResNet50. It reconstructs each backbone from the checkpoint graph and
+loads the trained classifier weights.
 
 ## Image and dataset attribution
 
@@ -485,6 +510,10 @@ and [`public/mobilenet_v1_050_224/README.txt`](public/mobilenet_v1_050_224/READM
 EfficientNet-B0 model source, preprocessing, conversion notes, and upstream
 license reference are documented in
 [`public/efficientnet_b0_224/README.txt`](public/efficientnet_b0_224/README.txt).
+NASNetMobile and ResNet50 source/checkpoint attribution is documented in
+[`public/nasnet_mobile_224/ATTRIBUTION.txt`](public/nasnet_mobile_224/ATTRIBUTION.txt)
+and
+[`public/resnet50_224/ATTRIBUTION.txt`](public/resnet50_224/ATTRIBUTION.txt).
 The application dependencies retain their respective package licenses.
 
 ## Troubleshooting
@@ -494,8 +523,9 @@ The application dependencies retain their respective package licenses.
 - In browser development, make sure `npm run dev` is still running and use the
   URL printed by Vite.
 - In the desktop app, rebuild with `npm run desktop:package` after changing
-  public assets. Model files must remain under
-  `public/mobilenet_v1_050_224/`; starter image paths must match the manifest.
+  public assets. Model files must remain under their matching
+  `public/<model-id>/` directories; starter image paths must match the
+  manifest.
 - Confirm that `public/datasets/manifest.json` parses as JSON and that each
   referenced image file exists.
 
